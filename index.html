@@ -1,0 +1,2458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Coditium | Software House for Plaza ERP &amp; Property Systems</title>
+  <meta
+    name="description"
+    content="Coditium builds software products for businesses. Explore Plaza ERP — a property management system specialized for plazas."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="icon" href="images/coditumlogo.png" type="image/png" />
+  <style>
+    :root {
+      --page-bg: #f6f9fc;
+      --surface: #ffffff;
+      --text: #0a2540;
+      --muted: #425466;
+      --line: #e4e8ee;
+      --primary: #635bff;
+      --primary-dark: #5849ff;
+      --headline-soft: #55708d;
+      --shadow: 0 32px 70px rgba(10, 37, 64, 0.08);
+      --container: 1240px;
+      --header-h: 96px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+    }
+
+    body {
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #fbfcfe 0%, var(--page-bg) 100%);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      min-height: 100vh;
+      position: relative;
+    }
+
+    #hero-webgl {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      min-height: 100vh;
+      z-index: 0;
+      display: block;
+      pointer-events: none;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: transparent;
+      border-bottom: 1px solid transparent;
+      transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, backdrop-filter 180ms ease;
+    }
+
+    .site-header.is-scrolled,
+    .site-header.is-nav-open {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom-color: var(--line);
+      box-shadow: 0 8px 24px rgba(10, 37, 64, 0.06);
+    }
+
+    .nav-wrap,
+    .hero-card,
+    .product-inner,
+    .footer-inner {
+      width: min(calc(100% - 64px), var(--container));
+      margin: 0 auto;
+    }
+
+    .nav-wrap {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 2px 0 4px;
+      min-height: 0;
+    }
+
+    .nav-left,
+    .nav-links,
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-links {
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border: 1px solid #eceff3;
+      border-radius: 8px;
+      background: #ffffff;
+      box-shadow: 0 8px 20px rgba(10, 37, 64, 0.06);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .nav-toggle-bars {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: #0a2540;
+      position: relative;
+    }
+
+    .nav-toggle-bars::before,
+    .nav-toggle-bars::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 18px;
+      height: 2px;
+      background: #0a2540;
+    }
+
+    .nav-toggle-bars::before { top: -6px; }
+    .nav-toggle-bars::after { top: 6px; }
+
+    .site-header.is-nav-open .nav-toggle-bars {
+      background: transparent;
+    }
+
+    .site-header.is-nav-open .nav-toggle-bars::before {
+      top: 0;
+      transform: rotate(45deg);
+    }
+
+    .site-header.is-nav-open .nav-toggle-bars::after {
+      top: 0;
+      transform: rotate(-45deg);
+    }
+
+    .nav-mobile {
+      display: none;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      line-height: 0;
+      flex-shrink: 0;
+      background: transparent;
+    }
+
+    .brand img {
+      display: block;
+      height: 84px;
+      width: auto;
+      background: transparent;
+      mix-blend-mode: normal;
+    }
+
+    .nav-links a,
+    .guide-link {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #000000;
+      white-space: nowrap;
+      line-height: 1.2;
+      padding: 0;
+    }
+
+    .nav-links a::after {
+      display: none;
+    }
+
+    .guide-link {
+      color: #355070;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-contact {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-right: 4px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #000000;
+      white-space: nowrap;
+    }
+
+    .nav-contact a {
+      color: inherit;
+      transition: color 160ms ease;
+    }
+
+    .nav-contact a:hover {
+      color: var(--primary);
+    }
+
+    .nav-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid #eceff3;
+      background: rgba(255, 255, 255, 0.72);
+      color: #0a2540;
+      transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease, border-color 160ms ease;
+    }
+
+    .nav-icon:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(10, 37, 64, 0.08);
+      background: #ffffff;
+    }
+
+    .nav-icon svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+
+    .nav-icon.whatsapp {
+      color: #128c7e;
+    }
+
+    .nav-btn,
+    .hero-btn,
+    .product-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 18px;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+    }
+
+    .nav-btn:hover,
+    .hero-btn:hover,
+    .product-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .nav-btn.primary,
+    .hero-btn.primary,
+    .product-btn.primary {
+      background: linear-gradient(180deg, #6d63ff 0%, var(--primary) 100%);
+      color: #ffffff;
+      box-shadow: 0 12px 28px rgba(99, 91, 255, 0.28);
+    }
+
+    .hero-stage {
+      position: relative;
+      z-index: 2;
+      padding: 0;
+      min-height: calc(100svh - var(--header-h));
+      display: flex;
+      align-items: stretch;
+    }
+
+    .hero-card {
+      position: relative;
+      flex: 1;
+      min-height: calc(100svh - var(--header-h));
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      overflow: visible;
+      display: flex;
+      align-items: stretch;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 100%;
+      width: 100%;
+      align-content: stretch;
+    }
+
+    .hero-copy {
+      padding: 24px 26px 48px 40px;
+      position: relative;
+      z-index: 3;
+      max-width: 720px;
+      width: 100%;
+      min-height: calc(100svh - var(--header-h));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 26px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #2f4b6d;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 690px;
+      font-size: clamp(2.18rem, 3.2vw, 3.15rem);
+      line-height: 1.04;
+      letter-spacing: -0.065em;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .hero-typewriter {
+      margin-top: 0;
+      max-width: 38rem;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-text-track {
+      display: flex;
+      width: 100%;
+      transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .hero-text-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      min-width: 100%;
+      box-sizing: border-box;
+      opacity: 0.35;
+      transform: translateY(8px);
+      transition: opacity 450ms ease, transform 450ms ease;
+      pointer-events: none;
+    }
+
+    .hero-text-slide.is-active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .hero-type-title {
+      margin: 0;
+      max-width: 38rem;
+      font-size: clamp(1.48rem, 2.35vw, 2.05rem);
+      line-height: 1.25;
+      letter-spacing: -0.035em;
+      font-weight: 600;
+      color: #000000;
+    }
+
+    .hero-type-subtitle {
+      margin: 1.15em 0 0;
+      font-size: clamp(1.06rem, 1.3vw, 1.18rem);
+      line-height: 1.45;
+      color: #000000;
+      font-weight: 400;
+      max-width: 34rem;
+    }
+
+    .hero-text-dots {
+      display: flex;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .hero-text-dot {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: #c9d3df;
+      cursor: pointer;
+      transition: width 200ms ease, background-color 200ms ease;
+    }
+
+    .hero-text-dot.is-active {
+      width: 22px;
+      background: var(--primary);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-text-track,
+      .hero-text-slide {
+        transition: none;
+      }
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 72px;
+    }
+
+    .hero-btn {
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    .hero-btn.secondary,
+    .product-btn.secondary {
+      background: #ffffff;
+      color: var(--primary);
+      border-color: #cfd7e3;
+      box-shadow: 0 8px 22px rgba(10, 37, 64, 0.05);
+    }
+
+    .hero-btn .arrow,
+    .product-btn .arrow {
+      margin-left: 8px;
+      font-size: 1.1em;
+    }
+
+    .hero-visual {
+      display: none;
+    }
+
+    /* Product section */
+    .product-section {
+      position: relative;
+      z-index: 2;
+      padding: 72px 0 96px;
+      background: #ffffff;
+      overflow: hidden;
+      scroll-margin-top: calc(var(--header-h) + 12px);
+    }
+
+    .product-section + .product-section {
+      padding-top: 72px;
+      background: #fbfcfe;
+    }
+
+    .product-section::before,
+    .site-footer::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      z-index: 3;
+      width: min(calc(100% - 64px), var(--container));
+      height: 1px;
+      transform: translateX(-50%);
+      pointer-events: none;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(228, 232, 238, 0.55) 12%,
+        rgba(99, 91, 255, 0.28) 50%,
+        rgba(228, 232, 238, 0.55) 88%,
+        transparent 100%
+      );
+    }
+
+    .site-footer::before {
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(201, 215, 232, 0.12) 12%,
+        rgba(109, 99, 255, 0.42) 50%,
+        rgba(201, 215, 232, 0.12) 88%,
+        transparent 100%
+      );
+    }
+
+    .product-section::after {
+      content: "";
+      position: absolute;
+      top: -4%;
+      right: -4%;
+      bottom: -8%;
+      width: min(560px, 62vw);
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 120% 90% at 100% 100%, rgba(255, 184, 77, 0.34) 0%, rgba(255, 184, 77, 0) 55%),
+        radial-gradient(ellipse 100% 75% at 92% 88%, rgba(255, 107, 74, 0.26) 0%, rgba(255, 107, 74, 0) 52%),
+        radial-gradient(ellipse 90% 70% at 98% 72%, rgba(255, 79, 154, 0.2) 0%, rgba(255, 79, 154, 0) 50%),
+        radial-gradient(ellipse 85% 65% at 88% 58%, rgba(179, 92, 255, 0.16) 0%, rgba(179, 92, 255, 0) 48%),
+        radial-gradient(ellipse 80% 55% at 100% 35%, rgba(90, 143, 255, 0.14) 0%, rgba(90, 143, 255, 0) 46%),
+        radial-gradient(ellipse 70% 45% at 95% 12%, rgba(255, 122, 209, 0.1) 0%, rgba(255, 122, 209, 0) 42%);
+      /* Wide at bottom-right, tapers toward top and inward (left) */
+      clip-path: polygon(100% 0%, 100% 100%, 0% 100%, 58% 0%);
+      -webkit-clip-path: polygon(100% 0%, 100% 100%, 0% 100%, 58% 0%);
+    }
+
+    .product-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .product-inner.is-reversed {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    }
+
+    .product-inner.is-reversed .product-copy {
+      order: 2;
+    }
+
+    .product-inner.is-reversed .product-slider {
+      order: 1;
+    }
+
+    .product-eyebrow {
+      display: inline-block;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .product-copy h2 {
+      margin: 0 0 16px;
+      font-size: clamp(1.75rem, 2.6vw, 2.45rem);
+      line-height: 1.12;
+      letter-spacing: -0.04em;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .product-lead {
+      margin: 0 0 22px;
+      font-size: 1.05rem;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 34rem;
+    }
+
+    .product-features {
+      list-style: none;
+      margin: 0 0 28px;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .product-features li {
+      position: relative;
+      padding-left: 28px;
+      font-size: 0.98rem;
+      line-height: 1.45;
+      color: #2a425c;
+      font-weight: 500;
+    }
+
+    .product-features li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.45em;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #6d63ff 0%, var(--primary) 100%);
+      box-shadow: 0 0 0 4px rgba(99, 91, 255, 0.15);
+    }
+
+    .product-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .product-btn {
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    .product-slider {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #0a2540;
+      box-shadow: var(--shadow);
+      aspect-ratio: 16 / 11;
+      min-height: 280px;
+    }
+
+    .slider-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 550ms ease;
+      pointer-events: none;
+    }
+
+    .slide.is-active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .slide img,
+    .product-slider video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+    }
+
+    .slider-dots {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 14px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      z-index: 3;
+    }
+
+    .slider-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.45);
+      transition: transform 160ms ease, background-color 160ms ease;
+    }
+
+    .slider-dot.is-active {
+      background: #ffffff;
+      transform: scale(1.2);
+    }
+
+    .slider-caption {
+      position: absolute;
+      left: 16px;
+      bottom: 40px;
+      z-index: 3;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: rgba(10, 37, 64, 0.72);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .site-footer {
+      position: relative;
+      z-index: 2;
+      background: #0a2540;
+      color: #c9d7e8;
+      padding: 56px 0 28px;
+      scroll-margin-top: calc(var(--header-h) + 12px);
+    }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .footer-brand {
+      display: inline-block;
+      margin: 0 0 14px;
+      line-height: 0;
+      background: transparent;
+    }
+
+    .footer-brand img {
+      display: block;
+      height: 84px;
+      width: auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 8px;
+      box-sizing: content-box;
+    }
+
+    .footer-tagline {
+      margin: 0;
+      max-width: 28rem;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: #8aa0b8;
+    }
+
+    .footer-contact h3 {
+      margin: 0 0 16px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #e8eef5;
+      transition: color 160ms ease;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    .footer-links svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .footer-links .whatsapp-link {
+      color: #25d366;
+    }
+
+    .footer-links .whatsapp-link:hover {
+      color: #4ae084;
+    }
+
+    .footer-bottom {
+      width: min(calc(100% - 64px), var(--container));
+      margin: 36px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.88rem;
+      color: #7a91a8;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(10, 37, 64, 0.48);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 180ms ease, visibility 180ms ease;
+    }
+
+    .modal-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      width: min(100%, 520px);
+      max-height: none;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 28px 80px rgba(10, 37, 64, 0.22);
+      transform: translateY(12px) scale(0.98);
+      transition: transform 180ms ease;
+    }
+
+    .modal-overlay.is-open .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px 0;
+    }
+
+    .modal-header h2 {
+      margin: 0 0 4px;
+      font-size: 1.2rem;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .modal-header p {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border: 1px solid #eceff3;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #0a2540;
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background: #f4f6f9;
+    }
+
+    .modal-form {
+      padding: 14px 18px 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-field {
+      display: grid;
+      gap: 4px;
+    }
+
+    .form-field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #2a425c;
+    }
+
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      border: 1px solid #d7dee8;
+      border-radius: 8px;
+      padding: 9px 10px;
+      font: inherit;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #fbfcfe;
+      outline: none;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .form-field textarea {
+      min-height: 64px;
+      height: 64px;
+      max-height: 64px;
+      resize: none;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(99, 91, 255, 0.16);
+      background: #ffffff;
+    }
+
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .form-status {
+      min-height: 1.1em;
+      margin: 0;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .form-status.is-error {
+      color: #c0392b;
+    }
+
+    .form-status.is-success {
+      color: #1f7a4d;
+    }
+
+    .form-actions .nav-btn {
+      min-height: 40px;
+      cursor: pointer;
+    }
+
+    .form-actions .nav-btn.secondary {
+      background: #ffffff;
+      color: var(--primary);
+      border-color: #cfd7e3;
+    }
+
+    .form-actions .nav-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+      transform: none;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    @media (max-width: 1200px) {
+      .nav-contact {
+        display: none;
+      }
+    }
+
+    @media (max-width: 1080px) {
+      .hero-copy {
+        max-width: 78%;
+        padding: 24px 0 40px 32px;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+
+      .product-inner {
+        gap: 36px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .product-inner,
+      .product-inner.is-reversed {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .product-inner.is-reversed .product-copy,
+      .product-inner.is-reversed .product-slider {
+        order: unset;
+      }
+
+      .product-slider {
+        order: -1;
+        max-width: 640px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      .product-lead {
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .nav-wrap,
+      .nav-left,
+      .nav-right {
+        align-items: center;
+      }
+
+      .nav-right,
+      .nav-links {
+        padding-top: 0;
+      }
+
+      .nav-links,
+      .guide-link {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .nav-actions > .nav-icon {
+        display: none;
+      }
+
+      .nav-mobile {
+        display: none;
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        right: 0;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.98);
+        box-shadow: 0 18px 40px rgba(10, 37, 64, 0.12);
+        z-index: 60;
+      }
+
+      .site-header.is-nav-open .nav-mobile {
+        display: grid;
+        gap: 4px;
+      }
+
+      .nav-mobile a {
+        display: block;
+        padding: 12px 14px;
+        border-radius: 10px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #000000;
+      }
+
+      .nav-mobile a:hover,
+      .nav-mobile a:focus-visible {
+        background: #f4f6f9;
+        outline: none;
+      }
+
+      .nav-mobile-contact {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 8px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+      }
+
+      .nav-mobile-contact-text {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #355070;
+      }
+
+      .nav-mobile-contact-text a {
+        display: block;
+        padding: 10px 12px;
+      }
+
+      .nav-mobile-contact .nav-icon-row {
+        display: flex;
+        gap: 10px;
+      }
+
+      .nav-mobile-contact .nav-icon {
+        display: inline-flex;
+        flex: 1;
+        width: auto;
+        height: 44px;
+        padding: 0;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-wrap,
+      .hero-card,
+      .product-inner,
+      .footer-inner,
+      .footer-bottom {
+        width: min(calc(100% - 28px), var(--container));
+      }
+
+      .nav-wrap {
+        padding-top: 2px;
+        padding-bottom: 4px;
+        gap: 12px;
+      }
+
+      .nav-left {
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .brand img {
+        height: 62px;
+      }
+
+      .nav-btn {
+        min-height: 38px;
+        padding: 0 14px;
+      }
+
+      .hero-stage {
+        padding-bottom: 0;
+        min-height: calc(100svh - var(--header-h));
+      }
+
+      .hero-card {
+        min-height: calc(100svh - var(--header-h));
+        display: flex;
+        align-items: stretch;
+      }
+
+      .hero-grid {
+        min-height: 100%;
+        width: 100%;
+        align-content: stretch;
+      }
+
+      .hero-copy {
+        max-width: 100%;
+        min-height: calc(100svh - var(--header-h));
+        padding: 20px 0 40px 24px;
+        justify-content: center;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 8vw, 2.65rem);
+        line-height: 1.16;
+        letter-spacing: -0.045em;
+      }
+
+      .hero-typewriter {
+        margin-top: 0;
+      }
+
+      .hero-type-title {
+        font-size: clamp(1.32rem, 5.5vw, 1.7rem);
+        color: #000000;
+      }
+
+      .hero-type-subtitle {
+        margin-top: 1.15em;
+        font-size: 1.1rem;
+        line-height: 1.45;
+        max-width: none;
+        color: #000000;
+      }
+
+      .hero-actions {
+        margin-top: 72px;
+        gap: 14px;
+      }
+
+      .hero-actions,
+      .product-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-btn,
+      .product-btn {
+        width: 100%;
+        min-height: 48px;
+      }
+
+      .product-section {
+        padding: 40px 0 56px;
+      }
+
+      .product-section + .product-section {
+        padding-top: 48px;
+      }
+
+      .product-section::before,
+      .site-footer::before {
+        width: min(calc(100% - 28px), var(--container));
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          rgba(228, 232, 238, 0.95) 8%,
+          rgba(99, 91, 255, 0.55) 50%,
+          rgba(228, 232, 238, 0.95) 92%,
+          transparent 100%
+        );
+      }
+
+      .site-footer::before {
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          rgba(201, 215, 232, 0.28) 8%,
+          rgba(109, 99, 255, 0.7) 50%,
+          rgba(201, 215, 232, 0.28) 92%,
+          transparent 100%
+        );
+      }
+
+      .product-slider {
+        aspect-ratio: 16 / 12;
+        min-height: 200px;
+        border-radius: 14px;
+      }
+
+      .product-features li {
+        font-size: 0.95rem;
+      }
+
+      .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .site-footer {
+        padding: 44px 0 24px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .modal-overlay {
+        padding: 12px;
+        align-items: center;
+      }
+
+      .modal-dialog {
+        width: 100%;
+        max-height: none;
+        overflow: hidden;
+        border-radius: 16px;
+      }
+
+      .modal-header {
+        padding: 14px 14px 0;
+      }
+
+      .modal-header p {
+        display: none;
+      }
+
+      .modal-form {
+        padding: 12px 14px 14px;
+        gap: 8px;
+      }
+
+      .form-field textarea {
+        min-height: 52px;
+        height: 52px;
+        max-height: 52px;
+      }
+
+      .form-actions .nav-btn {
+        min-height: 38px;
+        flex: 1;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .nav-wrap,
+      .hero-card,
+      .product-inner,
+      .footer-inner,
+      .footer-bottom {
+        width: min(calc(100% - 20px), var(--container));
+      }
+
+      .brand img {
+        height: 54px;
+      }
+
+      .nav-actions {
+        gap: 8px;
+      }
+
+      .nav-btn {
+        min-height: 36px;
+        padding: 0 12px;
+        font-size: 0.86rem;
+      }
+
+      .nav-toggle {
+        width: 38px;
+        height: 38px;
+      }
+
+      .hero-copy {
+        padding: 16px 0 36px 20px;
+        min-height: calc(100svh - var(--header-h));
+        justify-content: center;
+      }
+
+      .eyebrow {
+        margin-bottom: 18px;
+        font-size: 0.82rem;
+      }
+
+      h1 {
+        font-size: clamp(1.9rem, 8.2vw, 2.35rem);
+        line-height: 1.16;
+      }
+
+      .hero-typewriter {
+        margin-top: 0;
+      }
+
+      .hero-type-title {
+        font-size: clamp(1.22rem, 5.2vw, 1.48rem);
+        color: #000000;
+      }
+
+      .hero-type-subtitle {
+        margin-top: 1.15em;
+        font-size: 1.05rem;
+        line-height: 1.45;
+        color: #000000;
+      }
+
+      .hero-actions {
+        margin-top: 64px;
+      }
+
+      .hero-btn,
+      .product-btn {
+        font-size: 0.95rem;
+        min-height: 48px;
+      }
+
+      .product-copy h2 {
+        font-size: 1.45rem;
+      }
+
+      .product-lead {
+        font-size: 0.96rem;
+        line-height: 1.5;
+      }
+
+      .product-features {
+        margin-bottom: 22px;
+      }
+
+      .slider-caption {
+        left: 10px;
+        right: 10px;
+        bottom: 36px;
+        font-size: 0.76rem;
+      }
+
+      #hero-webgl {
+        height: 100svh;
+        min-height: 100svh;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .nav-btn,
+      .hero-btn,
+      .product-btn,
+      .slide,
+      .site-header,
+      .modal-overlay,
+      .modal-dialog {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <canvas id="hero-webgl" aria-hidden="true"></canvas>
+
+    <header class="site-header" id="site-header">
+      <div class="nav-wrap">
+        <div class="nav-left">
+          <a class="brand" href="index.html" aria-label="Coditium">
+            <img src="images/coditumlogo.png" alt="Coditium" width="252" height="84" />
+          </a>
+          <nav class="nav-links" aria-label="Primary">
+            <a href="index.html">Home</a>
+            <a href="About.html">About Us</a>
+            <a href="#products">Real Estate</a>
+            <a href="#plazaview">3D Modeling</a>
+            <a href="#education">Education</a>
+            <a href="#leadpilot">LeadPilot AI</a>
+            <a href="#pos">POS &amp; Inventory</a>
+          </nav>
+        </div>
+
+        <div class="nav-right">
+          <div class="nav-actions">
+            <div class="nav-contact" aria-label="Contact">
+              <a href="mailto:info@coditium.com">info@coditium.com</a>
+            </div>
+            <a
+              class="nav-icon"
+              href="mailto:info@coditium.com"
+              aria-label="Email Coditium"
+              title="Email"
+            >
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-11Z"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                />
+                <path
+                  d="m6 7 6 5 6-5"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+            <a
+              class="nav-icon whatsapp"
+              href="https://wa.me/923335191392"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp 0333-5191392"
+              title="WhatsApp 0333-5191392"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.99.57 3.84 1.56 5.42L2 22l4.93-1.61a9.9 9.9 0 0 0 5.11 1.41h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2Zm5.76 13.99c-.24.67-1.39 1.23-1.94 1.31-.5.07-1.13.1-1.83-.11-.42-.14-.97-.31-1.67-.61-2.94-1.27-4.85-4.2-5-4.39-.14-.19-1.19-1.58-1.19-3.01 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.57c.18 0 .42-.07.66.5.24.59.82 2.01.89 2.16.07.14.12.32.02.51-.1.2-.14.32-.29.5-.14.17-.31.39-.44.52-.14.14-.29.29-.12.56.16.28.73 1.2 1.56 1.94 1.07.96 1.97 1.26 2.25 1.4.28.14.44.12.61-.07.16-.19.7-.81.89-1.09.19-.28.38-.23.64-.14.27.1 1.69.8 1.98.94.29.14.48.21.55.33.07.12.07.69-.17 1.36Z"
+                />
+              </svg>
+            </a>
+            <button
+              class="nav-toggle"
+              id="nav-toggle"
+              type="button"
+              aria-label="Open menu"
+              aria-expanded="false"
+              aria-controls="nav-mobile"
+            >
+              <span class="nav-toggle-bars" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <nav class="nav-mobile" id="nav-mobile" aria-label="Mobile">
+          <a href="index.html">Home</a>
+          <a href="About.html">About Us</a>
+          <a href="#products">Real Estate</a>
+          <a href="#plazaview">3D Modeling</a>
+          <a href="#education">Education Management</a>
+          <a href="#leadpilot">LeadPilot AI</a>
+          <a href="#pos">POS &amp; Inventory</a>
+          <a href="#contact-modal" data-open-contact>Contact sales</a>
+          <div class="nav-mobile-contact">
+            <div class="nav-mobile-contact-text">
+              <a href="mailto:info@coditium.com">info@coditium.com</a>
+            </div>
+            <div class="nav-icon-row">
+              <a
+                class="nav-icon"
+                href="mailto:info@coditium.com"
+                aria-label="Email Coditium"
+                title="Email"
+              >
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-11Z"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  />
+                  <path
+                    d="m6 7 6 5 6-5"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+              <a
+                class="nav-icon whatsapp"
+                href="https://wa.me/923335191392"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp 0333-5191392"
+                title="WhatsApp 0333-5191392"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.99.57 3.84 1.56 5.42L2 22l4.93-1.61a9.9 9.9 0 0 0 5.11 1.41h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2Zm5.76 13.99c-.24.67-1.39 1.23-1.94 1.31-.5.07-1.13.1-1.83-.11-.42-.14-.97-.31-1.67-.61-2.94-1.27-4.85-4.2-5-4.39-.14-.19-1.19-1.58-1.19-3.01 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.57c.18 0 .42-.07.66.5.24.59.82 2.01.89 2.16.07.14.12.32.02.51-.1.2-.14.32-.29.5-.14.17-.31.39-.44.52-.14.14-.29.29-.12.56.16.28.73 1.2 1.56 1.94 1.07.96 1.97 1.26 2.25 1.4.28.14.44.12.61-.07.16-.19.7-.81.89-1.09.19-.28.38-.23.64-.14.27.1 1.69.8 1.98.94.29.14.48.21.55.33.07.12.07.69-.17 1.36Z"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="hero-stage">
+        <section class="hero-card">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div class="hero-typewriter" id="hero-text-slider" aria-live="polite">
+                <div class="hero-text-track" id="hero-text-track"></div>
+                <div class="hero-text-dots" id="hero-text-dots" aria-label="Text slide controls"></div>
+              </div>
+
+              <div class="hero-actions">
+                <a class="hero-btn primary" href="#products">
+                  Explore products <span class="arrow">&#8250;</span>
+                </a>
+                <a class="hero-btn secondary" href="#contact-modal" data-open-contact>
+                  Talk to Coditium
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="product-section" id="products" aria-labelledby="product-title">
+        <div class="product-inner">
+          <div class="product-copy">
+            <span class="product-eyebrow">Featured product</span>
+            <h2 id="product-title">Property Management System for Plazas</h2>
+            <p class="product-lead">
+              Plaza ERP is Coditium’s property management system cum ERP — built for
+              multi-shop plazas. Manage shops, tenants, rent, utilities, maintenance,
+              and accounts from one specialized platform.
+            </p>
+            <ul class="product-features">
+              <li>Shop &amp; tenant lifecycle — allotment, agreements, and renewals</li>
+              <li>Rent, CAM, and utility billing with collections tracking</li>
+              <li>Maintenance requests, vendor jobs, and facility schedules</li>
+              <li>Finance &amp; reporting tailored to plaza operations</li>
+            </ul>
+            <div class="product-actions">
+              <a
+                class="product-btn primary"
+                href="http://pms.coditium.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View Demo <span class="arrow">&#8250;</span>
+              </a>
+              <a class="product-btn secondary" href="#contact-modal" data-open-contact>Contact sales</a>
+            </div>
+          </div>
+
+          <div
+            class="product-slider"
+            id="pms-slider"
+            data-carousel
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Plaza ERP product screenshots"
+          >
+            <div class="slider-track">
+              <figure class="slide is-active" data-caption="Plaza operations dashboard">
+                <img
+                  src="images/pms0.png"
+                  alt="Plaza ERP operations dashboard overview"
+                  width="960"
+                  height="660"
+                />
+              </figure>
+              <figure class="slide" data-caption="Shop &amp; tenant management">
+                <img
+                  src="images/pms1.png"
+                  alt="Shop and tenant management screen"
+                  width="960"
+                  height="660"
+                />
+              </figure>
+              <figure class="slide" data-caption="Rent &amp; utility billing">
+                <img
+                  src="images/pms2.png"
+                  alt="Rent and utility billing screen"
+                  width="960"
+                  height="660"
+                />
+              </figure>
+            </div>
+            <div class="slider-caption">Plaza operations dashboard</div>
+            <div class="slider-dots" aria-label="Slide controls"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="product-section" id="plazaview" aria-labelledby="plazaview-title">
+        <div class="product-inner is-reversed">
+          <div class="product-copy">
+            <span class="product-eyebrow">Featured product</span>
+            <h2 id="plazaview-title">PlazaView 360</h2>
+            <p class="product-lead">
+              An immersive 3D plaza exploration platform built with Three.js that lets
+              users navigate the property in 360°. View unit availability, pricing,
+              sizes, and amenities in real time. Explore interior galleries and videos,
+              then reserve or book your preferred unit online with a seamless
+              interactive experience.
+            </p>
+            <ul class="product-features">
+              <li>360° immersive plaza navigation powered by Three.js</li>
+              <li>Real-time unit availability, pricing, sizes &amp; amenities</li>
+              <li>Interior galleries and video tours for every unit</li>
+              <li>Reserve or book preferred units online in one flow</li>
+            </ul>
+            <div class="product-actions">
+              <a
+                class="product-btn primary"
+                href="http://3dbuilding.btkdeals.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View Demo <span class="arrow">&#8250;</span>
+              </a>
+              <a class="product-btn secondary" href="#contact-modal" data-open-contact>Contact sales</a>
+            </div>
+          </div>
+
+          <div
+            class="product-slider"
+            role="region"
+            aria-label="PlazaView 360 product preview"
+          >
+            <video
+              src="images/3D.mp4"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="PlazaView 360 immersive 3D plaza explorer"
+            ></video>
+          </div>
+        </div>
+      </section>
+
+      <section class="product-section" id="education" aria-labelledby="education-title">
+        <div class="product-inner">
+          <div class="product-copy">
+            <span class="product-eyebrow">Featured product</span>
+            <h2 id="education-title">Education 360 Solution</h2>
+            <p class="product-lead">
+              A complete school management platform for schools and other institutes.
+              Run admissions, academics, attendance, fees, and exams from one system —
+              with dedicated portals for parents and students.
+            </p>
+            <ul class="product-features">
+              <li>End-to-end school &amp; institute administration in one platform</li>
+              <li>Parents portal for progress, fees, notices, and communication</li>
+              <li>Students portal for timetable, homework, results, and resources</li>
+              <li>Attendance, fees, exams, and academic records managed in real time</li>
+            </ul>
+            <div class="product-actions">
+              <a
+                class="product-btn primary"
+                href="https://vems.coditium.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View Demo <span class="arrow">&#8250;</span>
+              </a>
+              <a class="product-btn secondary" href="#contact-modal" data-open-contact>Contact sales</a>
+            </div>
+          </div>
+
+          <div
+            class="product-slider"
+            id="edu-slider"
+            data-carousel
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Education 360 product screenshots"
+          >
+            <div class="slider-track">
+              <figure class="slide is-active" data-caption="Campus operations dashboard">
+                <img
+                  src="images/vems1.png"
+                  alt="Education 360 campus operations dashboard"
+                  width="960"
+                  height="660"
+                />
+              </figure>
+              <figure class="slide" data-caption="Parents &amp; students portals">
+                <img
+                  src="images/vems2.png"
+                  alt="Parents and students portal screens"
+                  width="960"
+                  height="660"
+                />
+              </figure>
+              <figure class="slide" data-caption="Fees, exams &amp; institute admin">
+                <img
+                  src="images/vems3.png"
+                  alt="Fees exams and institute administration"
+                  width="960"
+                  height="660"
+                />
+              </figure>
+            </div>
+            <div class="slider-caption">Campus operations dashboard</div>
+            <div class="slider-dots" aria-label="Slide controls"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="product-section" id="leadpilot" aria-labelledby="leadpilot-title">
+        <div class="product-inner is-reversed">
+          <div class="product-copy">
+            <span class="product-eyebrow">Featured product</span>
+            <h2 id="leadpilot-title">LeadPilot AI</h2>
+            <p class="product-lead">
+              Email outreach software that scrapes lead data, enriches emails, and sends
+              personalized outreach campaigns — with 24/7 AI-powered reply support so
+              conversations never go cold.
+            </p>
+            <ul class="product-features">
+              <li>Scrape and collect lead data from your target sources</li>
+              <li>Enrich and verify emails before every campaign</li>
+              <li>Send personalized outreach at scale with smart sequencing</li>
+              <li>24/7 email reply support to handle inbound responses automatically</li>
+            </ul>
+            <div class="product-actions">
+              <a
+                class="product-btn primary"
+                href="http://leadpilotai.coditium.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View Demo <span class="arrow">&#8250;</span>
+              </a>
+              <a class="product-btn secondary" href="#contact-modal" data-open-contact>Contact sales</a>
+            </div>
+          </div>
+
+          <div
+            class="product-slider"
+            id="leadpilot-slider"
+            data-carousel
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="LeadPilot AI product screenshots"
+          >
+            <div class="slider-track">
+              <figure class="slide is-active" data-caption="Lead scrape &amp; campaign overview">
+                <img
+                  src="images/lead1.png"
+                  alt="LeadPilot AI outreach dashboard"
+                  width="960"
+                  height="660"
+                />
+              </figure>
+              <figure class="slide" data-caption="Email enrichment pipeline">
+                <img
+                  src="images/lead2.png"
+                  alt="LeadPilot AI email enrichment"
+                  width="960"
+                  height="660"
+                />
+              </figure>
+              <figure class="slide" data-caption="24/7 reply support">
+                <img
+                  src="images/lead3.png"
+                  alt="LeadPilot AI 24/7 email reply support"
+                  width="960"
+                  height="660"
+                />
+              </figure>
+            </div>
+            <div class="slider-caption">Lead scrape &amp; campaign overview</div>
+            <div class="slider-dots" aria-label="Slide controls"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="product-section" id="pos" aria-labelledby="pos-title">
+        <div class="product-inner">
+          <div class="product-copy">
+            <span class="product-eyebrow">Featured product</span>
+            <h2 id="pos-title">Point of Sale &amp; Inventory Management</h2>
+            <p class="product-lead">
+              A complete POS and inventory platform for retail and wholesale businesses.
+              Sell faster at the counter, track stock in real time, and keep purchasing,
+              sales, and reports connected in one system.
+            </p>
+            <ul class="product-features">
+              <li>Fast checkout POS for walk-in and counter sales</li>
+              <li>Real-time inventory, stock levels, and low-stock alerts</li>
+              <li>Purchase, sales, and product catalog management</li>
+              <li>Daily sales reports, margins, and operational insights</li>
+            </ul>
+            <div class="product-actions">
+              <a
+                class="product-btn primary"
+                href="https://dazzling.btkdeals.com/login.php"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View Demo <span class="arrow">&#8250;</span>
+              </a>
+              <a class="product-btn secondary" href="#contact-modal" data-open-contact>Contact sales</a>
+            </div>
+          </div>
+
+          <div
+            class="product-slider"
+            id="pos-slider"
+            data-carousel
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="POS and inventory product screenshots"
+          >
+            <div class="slider-track">
+              <figure class="slide is-active" data-caption="Point of sale checkout">
+                <img
+                  src="images/pos0.png"
+                  alt="Point of sale checkout screen"
+                  width="960"
+                  height="660"
+                />
+              </figure>
+              <figure class="slide" data-caption="Inventory &amp; stock control">
+                <img
+                  src="images/pos1.png"
+                  alt="Inventory and stock management screen"
+                  width="960"
+                  height="660"
+                />
+              </figure>
+              <figure class="slide" data-caption="Sales &amp; inventory reports">
+                <img
+                  src="images/pos2.png"
+                  alt="POS sales and inventory reports"
+                  width="960"
+                  height="660"
+                />
+              </figure>
+            </div>
+            <div class="slider-caption">Point of sale checkout</div>
+            <div class="slider-dots" aria-label="Slide controls"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="contact">
+      <div class="footer-inner">
+        <div>
+          <a class="footer-brand" href="index.html" aria-label="Coditium">
+            <img src="images/coditumlogo.png" alt="Coditium" width="252" height="84" />
+          </a>
+          <p class="footer-tagline">
+            Building intelligent software and empowering digital growth with scalable
+            web, mobile, AI, and enterprise solutions.
+          </p>
+        </div>
+
+        <div class="footer-contact">
+          <h3>Contact</h3>
+          <ul class="footer-links">
+            <li>
+              <a href="mailto:info@coditium.com">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-11Z"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  />
+                  <path
+                    d="m6 7 6 5 6-5"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                info@coditium.com
+              </a>
+            </li>
+            <li>
+              <a
+                class="whatsapp-link"
+                href="https://wa.me/923052848987"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.99.57 3.84 1.56 5.42L2 22l4.93-1.61a9.9 9.9 0 0 0 5.11 1.41h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2Zm5.76 13.99c-.24.67-1.39 1.23-1.94 1.31-.5.07-1.13.1-1.83-.11-.42-.14-.97-.31-1.67-.61-2.94-1.27-4.85-4.2-5-4.39-.14-.19-1.19-1.58-1.19-3.01 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.57c.18 0 .42-.07.66.5.24.59.82 2.01.89 2.16.07.14.12.32.02.51-.1.2-.14.32-.29.5-.14.17-.31.39-.44.52-.14.14-.29.29-.12.56.16.28.73 1.2 1.56 1.94 1.07.96 1.97 1.26 2.25 1.4.28.14.44.12.61-.07.16-.19.7-.81.89-1.09.19-.28.38-.23.64-.14.27.1 1.69.8 1.98.94.29.14.48.21.55.33.07.12.07.69-.17 1.36Z"
+                  />
+                </svg>
+                +92 305 2848987
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; <span id="footer-year"></span> Coditium. All rights reserved.
+      </div>
+    </footer>
+
+    <div
+      class="modal-overlay"
+      id="contact-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="contact-modal-title"
+      hidden
+    >
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <h2 id="contact-modal-title">Contact sales</h2>
+            <p>Tell us about your project and we will reach out shortly.</p>
+          </div>
+          <button type="button" class="modal-close" id="close-contact-modal" aria-label="Close dialog">
+            &times;
+          </button>
+        </div>
+
+        <form class="modal-form" id="contact-form" action="contact.php" method="post" novalidate>
+          <div class="hp-field" aria-hidden="true">
+            <label for="website">Website</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="contact-name">Full name *</label>
+              <input id="contact-name" name="name" type="text" required maxlength="120" autocomplete="name" />
+            </div>
+            <div class="form-field">
+              <label for="contact-email">Work email *</label>
+              <input id="contact-email" name="email" type="email" required maxlength="180" autocomplete="email" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="contact-phone">Phone</label>
+              <input id="contact-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" />
+            </div>
+            <div class="form-field">
+              <label for="contact-company">Company</label>
+              <input id="contact-company" name="company" type="text" maxlength="120" autocomplete="organization" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="contact-interest">Interested in</label>
+            <select id="contact-interest" name="interest">
+              <option value="">Select a product</option>
+              <option>Property Management System for Plazas</option>
+              <option>PlazaView 360</option>
+              <option>Education 360 Solution</option>
+              <option>LeadPilot AI</option>
+              <option>Point of Sale &amp; Inventory Management</option>
+              <option>Custom software / other</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="contact-message">How can we help? *</label>
+            <textarea id="contact-message" name="message" required maxlength="4000" placeholder="Share your goals, timeline, or questions..."></textarea>
+          </div>
+
+          <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
+
+          <div class="form-actions">
+            <button type="submit" class="nav-btn primary" id="contact-submit">Send message</button>
+            <button type="button" class="nav-btn secondary" data-close-contact>Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const year = document.getElementById("footer-year");
+      if (year) year.textContent = String(new Date().getFullYear());
+    })();
+
+    (function () {
+      const root = document.getElementById("hero-text-slider");
+      const track = document.getElementById("hero-text-track");
+      const dotsWrap = document.getElementById("hero-text-dots");
+      if (!root || !track || !dotsWrap) return;
+
+      const HOLD_MS = 4200;
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let slides = [];
+      let index = 0;
+      let timer = null;
+
+      function escapeHtml(value) {
+        return String(value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function buildSlides(items) {
+        track.innerHTML = "";
+        dotsWrap.innerHTML = "";
+
+        items.forEach((item, i) => {
+          const slide = document.createElement("div");
+          slide.className = "hero-text-slide" + (i === 0 ? " is-active" : "");
+          slide.setAttribute("aria-hidden", i === 0 ? "false" : "true");
+
+          const titleTag = i === 0 ? "h1" : "p";
+          slide.innerHTML =
+            "<" + titleTag + ' class="hero-type-title">' + escapeHtml(item.title || "") + "</" + titleTag + ">" +
+            '<p class="hero-type-subtitle">' + escapeHtml(item.subtitle || "") + "</p>";
+          track.appendChild(slide);
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "hero-text-dot" + (i === 0 ? " is-active" : "");
+          btn.setAttribute("aria-label", "Show slide " + (i + 1));
+          btn.setAttribute("aria-selected", i === 0 ? "true" : "false");
+          btn.addEventListener("click", () => {
+            goTo(i);
+            start();
+          });
+          dotsWrap.appendChild(btn);
+        });
+
+        slides = Array.from(track.querySelectorAll(".hero-text-slide"));
+      }
+
+      function goTo(next) {
+        if (!slides.length) return;
+        index = (next + slides.length) % slides.length;
+        track.style.transform = "translateX(-" + index * 100 + "%)";
+        slides.forEach((slide, i) => {
+          const active = i === index;
+          slide.classList.toggle("is-active", active);
+          slide.setAttribute("aria-hidden", active ? "false" : "true");
+        });
+        Array.from(dotsWrap.children).forEach((dot, i) => {
+          dot.classList.toggle("is-active", i === index);
+          dot.setAttribute("aria-selected", i === index ? "true" : "false");
+        });
+      }
+
+      function start() {
+        stop();
+        if (reduceMotion || slides.length < 2) return;
+        timer = window.setInterval(() => goTo(index + 1), HOLD_MS);
+      }
+
+      function stop() {
+        if (timer) {
+          window.clearInterval(timer);
+          timer = null;
+        }
+      }
+
+      let touchX = null;
+      root.addEventListener(
+        "touchstart",
+        (event) => {
+          touchX = event.changedTouches[0].clientX;
+          stop();
+        },
+        { passive: true }
+      );
+      root.addEventListener(
+        "touchend",
+        (event) => {
+          if (touchX == null) return;
+          const dx = event.changedTouches[0].clientX - touchX;
+          touchX = null;
+          if (Math.abs(dx) > 40) goTo(index + (dx < 0 ? 1 : -1));
+          start();
+        },
+        { passive: true }
+      );
+
+      root.addEventListener("mouseenter", stop);
+      root.addEventListener("mouseleave", start);
+
+      fetch("hero-slides.json", { cache: "no-cache" })
+        .then((response) => {
+          if (!response.ok) throw new Error("Failed to load hero slides");
+          return response.json();
+        })
+        .then((data) => {
+          const items = Array.isArray(data.slides) ? data.slides : [];
+          if (!items.length) throw new Error("No slides found");
+          buildSlides(items);
+          goTo(0);
+          start();
+        })
+        .catch(() => {
+          buildSlides([
+            {
+              title: "The Best Property Management System in Pakistan",
+              subtitle:
+                "Manage residential, commercial, and mixed-use properties with a powerful, secure, and intelligent all-in-one platform."
+            }
+          ]);
+          goTo(0);
+        });
+    })();
+
+    (function () {
+      const overlay = document.getElementById("contact-modal");
+      const form = document.getElementById("contact-form");
+      const statusEl = document.getElementById("contact-status");
+      const submitBtn = document.getElementById("contact-submit");
+      const closeBtn = document.getElementById("close-contact-modal");
+      if (!overlay || !form) return;
+
+      let lastFocus = null;
+
+      function setStatus(message, type) {
+        if (!statusEl) return;
+        statusEl.textContent = message || "";
+        statusEl.classList.remove("is-error", "is-success");
+        if (type) statusEl.classList.add(type);
+      }
+
+      function openModal(event) {
+        if (event) event.preventDefault();
+        lastFocus = document.activeElement;
+        overlay.hidden = false;
+        requestAnimationFrame(() => overlay.classList.add("is-open"));
+        document.body.classList.add("modal-open");
+        const first = form.querySelector("input:not([tabindex='-1']), select, textarea, button");
+        if (first) first.focus();
+      }
+
+      function closeModal() {
+        overlay.classList.remove("is-open");
+        document.body.classList.remove("modal-open");
+        window.setTimeout(() => {
+          if (!overlay.classList.contains("is-open")) overlay.hidden = true;
+        }, 180);
+        if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+      }
+
+      document.querySelectorAll("[data-open-contact]").forEach((el) => {
+        el.addEventListener("click", openModal);
+      });
+
+      document.querySelectorAll("[data-close-contact]").forEach((el) => {
+        el.addEventListener("click", closeModal);
+      });
+
+      if (closeBtn) closeBtn.addEventListener("click", closeModal);
+
+      overlay.addEventListener("click", (event) => {
+        if (event.target === overlay) closeModal();
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && overlay.classList.contains("is-open")) {
+          closeModal();
+        }
+      });
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        setStatus("");
+
+        const formData = new FormData(form);
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Sending...";
+        }
+
+        try {
+          const response = await fetch("contact.php", {
+            method: "POST",
+            body: formData,
+            headers: { Accept: "application/json" }
+          });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok || !data.ok) {
+            setStatus(data.message || "Could not send your message. Please try again.", "is-error");
+            return;
+          }
+          setStatus(data.message || "Message sent.", "is-success");
+          form.reset();
+          window.setTimeout(closeModal, 1400);
+        } catch (err) {
+          setStatus("Network error. Please email info@coditium.com or try WhatsApp.", "is-error");
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Send message";
+          }
+        }
+      });
+    })();
+
+    (function () {
+      const header = document.getElementById("site-header");
+      const toggle = document.getElementById("nav-toggle");
+      const mobileNav = document.getElementById("nav-mobile");
+      if (!header) return;
+
+      const onScroll = () => {
+        header.classList.toggle("is-scrolled", window.scrollY > 8);
+      };
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+
+      if (toggle && mobileNav) {
+        const setOpen = (open) => {
+          header.classList.toggle("is-nav-open", open);
+          toggle.setAttribute("aria-expanded", open ? "true" : "false");
+          toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        };
+
+        toggle.addEventListener("click", () => {
+          setOpen(!header.classList.contains("is-nav-open"));
+        });
+
+        mobileNav.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => setOpen(false));
+        });
+
+        document.addEventListener("click", (event) => {
+          if (!header.contains(event.target)) setOpen(false);
+        });
+
+        window.addEventListener("resize", () => {
+          if (window.innerWidth > 860) setOpen(false);
+        });
+      }
+    })();
+
+    (function () {
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      function initCarousel(slider) {
+        const slides = Array.from(slider.querySelectorAll(".slide"));
+        const dotsWrap = slider.querySelector(".slider-dots");
+        const caption = slider.querySelector(".slider-caption");
+        if (!slides.length || !dotsWrap) return;
+
+        let index = 0;
+        let timer = null;
+
+        function setSlide(next) {
+          slides[index].classList.remove("is-active");
+          if (dotsWrap.children[index]) {
+            dotsWrap.children[index].classList.remove("is-active");
+            dotsWrap.children[index].setAttribute("aria-selected", "false");
+          }
+
+          index = (next + slides.length) % slides.length;
+
+          slides[index].classList.add("is-active");
+          if (dotsWrap.children[index]) {
+            dotsWrap.children[index].classList.add("is-active");
+            dotsWrap.children[index].setAttribute("aria-selected", "true");
+          }
+          if (caption) {
+            caption.textContent = slides[index].getAttribute("data-caption") || "";
+          }
+        }
+
+        slides.forEach((_, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "slider-dot" + (i === 0 ? " is-active" : "");
+          btn.setAttribute("aria-label", "Go to slide " + (i + 1));
+          btn.setAttribute("aria-selected", i === 0 ? "true" : "false");
+          btn.addEventListener("click", () => {
+            setSlide(i);
+            start();
+          });
+          dotsWrap.appendChild(btn);
+        });
+
+        function start() {
+          stop();
+          if (prefersReducedMotion.matches || slides.length < 2) return;
+          timer = window.setInterval(() => setSlide(index + 1), 2000);
+        }
+
+        function stop() {
+          if (timer) {
+            window.clearInterval(timer);
+            timer = null;
+          }
+        }
+
+        slider.addEventListener("mouseenter", stop);
+        slider.addEventListener("mouseleave", start);
+        slider.addEventListener("focusin", stop);
+        slider.addEventListener("focusout", start);
+        prefersReducedMotion.addEventListener("change", start);
+
+        start();
+      }
+
+      document.querySelectorAll(".product-slider[data-carousel]").forEach(initCarousel);
+    })();
+
+    (function () {
+      const canvas = document.getElementById("hero-webgl");
+      const page = canvas && canvas.closest(".page");
+      if (!canvas || !page) return;
+
+      const ctx = canvas.getContext("2d");
+      if (!ctx) {
+        canvas.style.display = "none";
+        return;
+      }
+
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      const blobs = [
+        { x: 0.82, y: 0.02, rx: 0.4, ry: 0.34, color: "#ffb84d", a: 0.72, speed: 0.2, phase: 0.2 },
+        { x: 0.72, y: 0.22, rx: 0.38, ry: 0.32, color: "#ff6b4a", a: 0.64, speed: 0.24, phase: 1.1 },
+        { x: 0.88, y: 0.38, rx: 0.36, ry: 0.3, color: "#ff4f9a", a: 0.6, speed: 0.18, phase: 2.0 },
+        { x: 0.68, y: 0.56, rx: 0.4, ry: 0.34, color: "#b35cff", a: 0.56, speed: 0.22, phase: 2.9 },
+        { x: 0.92, y: 0.68, rx: 0.34, ry: 0.3, color: "#5a8fff", a: 0.52, speed: 0.26, phase: 3.8 },
+        { x: 0.6, y: 0.08, rx: 0.32, ry: 0.28, color: "#ff7ad1", a: 0.48, speed: 0.21, phase: 4.7 }
+      ];
+
+      function resize() {
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        const pageRect = page.getBoundingClientRect();
+        const cssWidth = Math.max(pageRect.width, window.innerWidth);
+        const cssHeight = window.innerHeight;
+        const width = Math.max(1, Math.floor(cssWidth * ratio));
+        const height = Math.max(1, Math.floor(cssHeight * ratio));
+        canvas.width = width;
+        canvas.height = height;
+        canvas.style.width = cssWidth + "px";
+        canvas.style.height = cssHeight + "px";
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      }
+
+      function drawBlob(w, h, blob, t) {
+        const motion = prefersReducedMotion.matches ? 0 : 1;
+        const loop = 1.45;
+        const rise = motion * ((t * blob.speed * 0.15 + blob.phase * 0.08) % loop);
+        const y = ((blob.y - rise) % loop + loop) % loop - 0.2;
+        const x = blob.x + motion * Math.sin(t * blob.speed + blob.phase) * 0.04;
+        const cx = x * w;
+        const cy = y * h;
+        const rx = blob.rx * w;
+        const ry = blob.ry * h;
+
+        const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(rx, ry));
+        grad.addColorStop(0, blob.color);
+        grad.addColorStop(0.55, blob.color);
+        grad.addColorStop(1, "rgba(255,255,255,0)");
+
+        ctx.save();
+        ctx.globalAlpha = blob.a;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rx, ry, -0.5, 0, Math.PI * 2);
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function draw(time) {
+        const cssWidth = Math.max(page.getBoundingClientRect().width, window.innerWidth);
+        const cssHeight = window.innerHeight;
+        const w = cssWidth;
+        const h = cssHeight;
+        const t = time * 0.001;
+
+        ctx.clearRect(0, 0, w, h);
+
+        for (let i = 0; i < blobs.length; i += 1) {
+          drawBlob(w, h, blobs[i], t);
+        }
+
+        const fade = ctx.createLinearGradient(0, 0, w * 0.55, 0);
+        fade.addColorStop(0, "rgba(255,255,255,1)");
+        fade.addColorStop(0.4, "rgba(255,255,255,0.55)");
+        fade.addColorStop(0.72, "rgba(255,255,255,0)");
+        ctx.fillStyle = fade;
+        ctx.fillRect(0, 0, w, h);
+
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      window.addEventListener("resize", resize);
+      requestAnimationFrame(draw);
+    })();
+  </script>
+</body>
+</html>

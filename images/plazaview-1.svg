@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="660" viewBox="0 0 960 660" role="img" aria-label="PlazaView 360 immersive plaza explorer">
+  <defs>
+    <linearGradient id="pv-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1f36"/>
+      <stop offset="100%" stop-color="#1a2f4a"/>
+    </linearGradient>
+    <linearGradient id="pv-accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6d63ff"/>
+      <stop offset="100%" stop-color="#5a8fff"/>
+    </linearGradient>
+    <linearGradient id="pv-warm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffb84d"/>
+      <stop offset="100%" stop-color="#ff6b4a"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="660" fill="url(#pv-bg)"/>
+  <ellipse cx="520" cy="360" rx="340" ry="210" fill="#102844"/>
+  <ellipse cx="520" cy="360" rx="280" ry="170" fill="none" stroke="#2f4b6d" stroke-width="2" opacity="0.7"/>
+  <ellipse cx="520" cy="360" rx="200" ry="120" fill="none" stroke="#355070" stroke-width="1.5" opacity="0.55"/>
+  <polygon points="400,420 460,280 580,280 640,420 520,470" fill="#163356" stroke="#5a8fff" stroke-width="2"/>
+  <polygon points="460,280 520,220 580,280" fill="#1c3a5c" stroke="#6d63ff" stroke-width="2"/>
+  <rect x="490" y="320" width="60" height="90" rx="4" fill="#0a2540" stroke="#ffb84d" stroke-width="2"/>
+  <rect x="430" y="340" width="40" height="50" rx="3" fill="#102844" stroke="#5a8fff" stroke-width="1.5"/>
+  <rect x="570" y="340" width="40" height="50" rx="3" fill="#102844" stroke="#5a8fff" stroke-width="1.5"/>
+  <circle cx="520" cy="360" r="8" fill="url(#pv-warm)"/>
+  <path d="M520 360 L700 260" stroke="#6d63ff" stroke-width="2" stroke-dasharray="6 6" opacity="0.8"/>
+  <circle cx="700" cy="260" r="6" fill="#6d63ff"/>
+  <rect x="24" y="24" width="220" height="180" rx="16" fill="#102844"/>
+  <rect x="44" y="48" width="120" height="14" rx="7" fill="#55708d"/>
+  <rect x="44" y="80" width="180" height="10" rx="5" fill="#2f4b6d"/>
+  <rect x="44" y="104" width="160" height="10" rx="5" fill="#2f4b6d"/>
+  <rect x="44" y="128" width="140" height="10" rx="5" fill="#2f4b6d"/>
+  <rect x="44" y="158" width="100" height="28" rx="8" fill="url(#pv-accent)"/>
+  <rect x="716" y="24" width="220" height="120" rx="16" fill="#102844"/>
+  <text x="740" y="58" fill="#c9d7e8" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">Unit A-204</text>
+  <text x="740" y="88" fill="#ffb84d" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">Available</text>
+  <text x="740" y="118" fill="#8aa0b8" font-family="Segoe UI, Arial, sans-serif" font-size="14">1,240 sq ft · $2,450</text>
+  <rect x="24" y="560" width="912" height="76" rx="16" fill="#102844"/>
+  <text x="48" y="606" fill="#c9d7e8" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">PlazaView 360  immersive property explorer</text>
+  <rect x="760" y="580" width="150" height="36" rx="8" fill="url(#pv-accent)"/>
+</svg>

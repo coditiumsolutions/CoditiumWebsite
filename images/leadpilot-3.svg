@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="660" viewBox="0 0 960 660" role="img" aria-label="LeadPilot AI 24/7 reply support">
+  <defs>
+    <linearGradient id="lp3-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1f36"/>
+      <stop offset="100%" stop-color="#163356"/>
+    </linearGradient>
+    <linearGradient id="lp3-accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6d63ff"/>
+      <stop offset="100%" stop-color="#5a8fff"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="660" fill="url(#lp3-bg)"/>
+  <rect x="40" y="40" width="880" height="80" rx="16" fill="#102844"/>
+  <rect x="64" y="66" width="240" height="28" rx="8" fill="#1c3a5c"/>
+  <rect x="720" y="64" width="170" height="32" rx="8" fill="url(#lp3-accent)"/>
+  <rect x="40" y="148" width="560" height="472" rx="16" fill="#102844"/>
+  <rect x="68" y="180" width="200" height="14" rx="7" fill="#55708d"/>
+  <rect x="68" y="220" width="420" height="64" rx="14" fill="#0f2a44"/>
+  <rect x="148" y="304" width="420" height="64" rx="14" fill="#1c3a5c"/>
+  <rect x="68" y="388" width="380" height="64" rx="14" fill="#0f2a44"/>
+  <rect x="148" y="472" width="400" height="64" rx="14" fill="#1c3a5c"/>
+  <rect x="68" y="556" width="140" height="36" rx="8" fill="#25d366"/>
+  <rect x="624" y="148" width="296" height="472" rx="16" fill="#102844"/>
+  <text x="652" y="196" fill="#c9d7e8" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">24/7 reply agent</text>
+  <rect x="652" y="224" width="240" height="12" rx="6" fill="#2f4b6d"/>
+  <rect x="652" y="256" width="240" height="90" rx="14" fill="#0f2a44"/>
+  <rect x="652" y="364" width="240" height="90" rx="14" fill="#0f2a44"/>
+  <rect x="652" y="472" width="240" height="90" rx="14" fill="#0f2a44"/>
+  <text x="652" y="590" fill="#8aa0b8" font-family="Segoe UI, Arial, sans-serif" font-size="13">Always-on inbox support</text>
+</svg>

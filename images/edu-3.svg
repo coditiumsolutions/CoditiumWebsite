@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="660" viewBox="0 0 960 660" role="img" aria-label="Fees exams and institute administration">
+  <defs>
+    <linearGradient id="e3-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1f36"/>
+      <stop offset="100%" stop-color="#163356"/>
+    </linearGradient>
+    <linearGradient id="e3-accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6d63ff"/>
+      <stop offset="100%" stop-color="#5a8fff"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="660" fill="url(#e3-bg)"/>
+  <rect x="40" y="40" width="880" height="80" rx="16" fill="#102844"/>
+  <rect x="64" y="66" width="220" height="28" rx="8" fill="#1c3a5c"/>
+  <rect x="720" y="64" width="170" height="32" rx="8" fill="url(#e3-accent)"/>
+  <rect x="40" y="148" width="280" height="472" rx="16" fill="#102844"/>
+  <rect x="68" y="180" width="160" height="14" rx="7" fill="#55708d"/>
+  <rect x="68" y="220" width="224" height="56" rx="12" fill="#0f2a44"/>
+  <rect x="68" y="292" width="224" height="56" rx="12" fill="#0f2a44"/>
+  <rect x="68" y="364" width="224" height="56" rx="12" fill="#0f2a44"/>
+  <rect x="68" y="436" width="224" height="56" rx="12" fill="#0f2a44"/>
+  <rect x="68" y="508" width="140" height="36" rx="8" fill="#ffb84d"/>
+  <rect x="344" y="148" width="576" height="220" rx="16" fill="#102844"/>
+  <rect x="376" y="180" width="200" height="14" rx="7" fill="#55708d"/>
+  <rect x="376" y="220" width="512" height="18" rx="9" fill="#1c3a5c"/>
+  <rect x="376" y="258" width="420" height="18" rx="9" fill="#1c3a5c"/>
+  <rect x="376" y="296" width="480" height="18" rx="9" fill="#1c3a5c"/>
+  <rect x="344" y="392" width="276" height="228" rx="16" fill="#102844"/>
+  <rect x="644" y="392" width="276" height="228" rx="16" fill="#102844"/>
+  <text x="376" y="430" fill="#c9d7e8" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">Fees &amp; exams</text>
+  <text x="676" y="430" fill="#c9d7e8" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">Institute admin</text>
+</svg>

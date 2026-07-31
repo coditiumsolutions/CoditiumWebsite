@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="660" viewBox="0 0 960 660" role="img" aria-label="Finance and plaza reports">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1f36"/>
+      <stop offset="100%" stop-color="#163356"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6d63ff"/>
+      <stop offset="100%" stop-color="#5a8fff"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="660" fill="url(#bg)"/>
+  <rect x="28" y="28" width="904" height="604" rx="18" fill="#102844"/>
+  <text x="56" y="78" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">Finance &amp; plaza reports</text>
+  <rect x="56" y="110" width="420" height="240" rx="16" fill="#143251"/>
+  <circle cx="266" cy="230" r="78" fill="none" stroke="#1c3a5c" stroke-width="22"/>
+  <circle cx="266" cy="230" r="78" fill="none" stroke="url(#ring)" stroke-width="22" stroke-dasharray="320 490" stroke-linecap="round" transform="rotate(-90 266 230)"/>
+  <circle cx="266" cy="230" r="78" fill="none" stroke="#ffb84d" stroke-width="22" stroke-dasharray="120 490" stroke-dashoffset="-320" stroke-linecap="round" transform="rotate(-90 266 230)"/>
+  <text x="236" y="236" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">92%</text>
+  <rect x="500" y="110" width="376" height="240" rx="16" fill="#143251"/>
+  <rect x="528" y="150" width="220" height="14" rx="6" fill="#dce7f4"/>
+  <rect x="528" y="184" width="300" height="18" rx="8" fill="#6d63ff"/>
+  <rect x="528" y="220" width="180" height="14" rx="6" fill="#a9bdd4"/>
+  <rect x="528" y="254" width="260" height="18" rx="8" fill="#5a8fff"/>
+  <rect x="528" y="290" width="140" height="14" rx="6" fill="#a9bdd4"/>
+  <rect x="56" y="372" width="280" height="200" rx="16" fill="#143251"/>
+  <rect x="76" y="400" width="120" height="12" rx="6" fill="#55708d"/>
+  <rect x="76" y="430" width="180" height="40" rx="10" fill="#ffffff" opacity="0.9"/>
+  <rect x="352" y="372" width="280" height="200" rx="16" fill="#143251"/>
+  <rect x="372" y="400" width="120" height="12" rx="6" fill="#55708d"/>
+  <rect x="372" y="430" width="180" height="40" rx="10" fill="#2ecc71"/>
+  <rect x="648" y="372" width="280" height="200" rx="16" fill="#143251"/>
+  <rect x="668" y="400" width="120" height="12" rx="6" fill="#55708d"/>
+  <rect x="668" y="430" width="180" height="40" rx="10" fill="#ffb84d"/>
+  <text x="56" y="610" fill="#c9d7e8" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Collections, P&amp;L &amp; occupancy KPIs</text>
+</svg>

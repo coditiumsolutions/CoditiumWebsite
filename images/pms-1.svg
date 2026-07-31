@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="660" viewBox="0 0 960 660" role="img" aria-label="Plaza operations dashboard">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1f36"/>
+      <stop offset="100%" stop-color="#163356"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6d63ff"/>
+      <stop offset="100%" stop-color="#5a8fff"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="660" fill="url(#bg)"/>
+  <rect x="24" y="24" width="160" height="612" rx="16" fill="#102844"/>
+  <rect x="48" y="52" width="112" height="18" rx="6" fill="#6d63ff"/>
+  <rect x="48" y="110" width="96" height="10" rx="5" fill="#2f4b6d"/>
+  <rect x="48" y="138" width="112" height="10" rx="5" fill="#355070"/>
+  <rect x="48" y="166" width="88" height="10" rx="5" fill="#2f4b6d"/>
+  <rect x="48" y="194" width="104" height="10" rx="5" fill="#2f4b6d"/>
+  <rect x="204" y="24" width="732" height="72" rx="16" fill="#102844"/>
+  <rect x="228" y="48" width="180" height="24" rx="8" fill="#1c3a5c"/>
+  <rect x="760" y="46" width="140" height="28" rx="8" fill="url(#accent)"/>
+  <rect x="204" y="116" width="228" height="120" rx="16" fill="#102844"/>
+  <rect x="228" y="140" width="90" height="12" rx="6" fill="#55708d"/>
+  <rect x="228" y="170" width="140" height="36" rx="10" fill="#ffffff" opacity="0.92"/>
+  <rect x="448" y="116" width="228" height="120" rx="16" fill="#102844"/>
+  <rect x="472" y="140" width="90" height="12" rx="6" fill="#55708d"/>
+  <rect x="472" y="170" width="140" height="36" rx="10" fill="#ffb84d"/>
+  <rect x="692" y="116" width="244" height="120" rx="16" fill="#102844"/>
+  <rect x="716" y="140" width="90" height="12" rx="6" fill="#55708d"/>
+  <rect x="716" y="170" width="160" height="36" rx="10" fill="#5a8fff"/>
+  <rect x="204" y="256" width="732" height="380" rx="16" fill="#102844"/>
+  <polyline points="240,520 320,430 400,460 480,360 560,390 640,300 720,340 800,250" fill="none" stroke="#6d63ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="240,540 320,500 400,510 480,470 560,480 640,430 720,450 800,390" fill="none" stroke="#5a8fff" stroke-width="4" opacity="0.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="228" y="292" fill="#c9d7e8" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Plaza occupancy &amp; collections</text>
+</svg>
