@@ -395,9 +395,9 @@
       display: none;
       position: absolute;
       top: calc(100% + 12px);
-      left: 50%;
-      transform: translateX(-50%);
-      min-width: 220px;
+      left: 0;
+      transform: none;
+      min-width: 260px;
       padding: 8px;
       border: 1px solid var(--line);
       border-radius: 12px;
@@ -1568,11 +1568,29 @@
           </a>
           <nav class="nav-links" aria-label="Primary">
             <a href="index.html">Home</a>
+            <div class="nav-more" id="nav-products">
+              <button
+                class="nav-more-btn"
+                type="button"
+                aria-expanded="false"
+                aria-controls="nav-products-menu"
+                id="nav-products-btn"
+              >
+                Products
+                <svg viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                  <path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <div class="nav-more-menu" id="nav-products-menu" role="menu" aria-label="Products">
+                <a href="#products" role="menuitem">Property Management System</a>
+                <a href="#residenthub" role="menuitem">Residential Information System</a>
+                <a href="#pos" role="menuitem">Point Sale &amp; Inventory</a>
+                <a href="#contact-modal" data-open-contact role="menuitem">HR System</a>
+                <a href="#education" role="menuitem">Education Management System</a>
+              </div>
+            </div>
             <a href="About.html">About Us</a>
-            <a href="#products">Real Estate</a>
             <a href="#plazaview">3D Modeling</a>
-            <a href="#education">Education</a>
-            <a href="#pos">POS &amp; Inventory</a>
             <div class="nav-more" id="nav-more">
               <button
                 class="nav-more-btn"
@@ -1589,7 +1607,6 @@
               <div class="nav-more-menu" id="nav-more-menu" role="menu" aria-label="More products">
                 <a href="#leadpilot" role="menuitem">LeadPilot AI</a>
                 <a href="#window-configurator" role="menuitem">Windows &amp; Doors</a>
-                <a href="#residenthub" role="menuitem">ResidentHub</a>
                 <a href="#restaurant" role="menuitem">Restaurant Website &amp; Ordering</a>
                 <a href="#eliteauto" role="menuitem">EliteAuto</a>
               </div>
@@ -1652,16 +1669,20 @@
 
         <nav class="nav-mobile" id="nav-mobile" aria-label="Mobile">
           <a href="index.html">Home</a>
+          <details class="nav-mobile-more">
+            <summary>Products</summary>
+            <a href="#products">Property Management System</a>
+            <a href="#residenthub">Residential Information System</a>
+            <a href="#pos">Point Sale &amp; Inventory</a>
+            <a href="#contact-modal" data-open-contact>HR System</a>
+            <a href="#education">Education Management System</a>
+          </details>
           <a href="About.html">About Us</a>
-          <a href="#products">Real Estate</a>
           <a href="#plazaview">3D Modeling</a>
-          <a href="#education">Education</a>
-          <a href="#pos">POS &amp; Inventory</a>
           <details class="nav-mobile-more">
             <summary>More</summary>
             <a href="#leadpilot">LeadPilot AI</a>
             <a href="#window-configurator">Windows &amp; Doors</a>
-            <a href="#residenthub">ResidentHub</a>
             <a href="#restaurant">Restaurant Website &amp; Ordering</a>
             <a href="#eliteauto">EliteAuto</a>
           </details>
@@ -2418,6 +2439,7 @@
             <select id="contact-interest" name="interest">
               <option value="">Select a product</option>
               <option>Property Management System for Plazas</option>
+              <option>HR System</option>
               <option>PlazaView 360</option>
               <option>Education 360 Solution</option>
               <option>LeadPilot AI</option>
@@ -2576,31 +2598,45 @@
         });
       }
 
-      const more = document.getElementById("nav-more");
-      const moreBtn = document.getElementById("nav-more-btn");
-      if (more && moreBtn) {
-        const setMoreOpen = (open) => {
-          more.classList.toggle("is-open", open);
-          moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      const dropdowns = Array.from(document.querySelectorAll(".nav-more"));
+      const closeAllDropdowns = (except) => {
+        dropdowns.forEach((dropdown) => {
+          if (dropdown === except) return;
+          dropdown.classList.remove("is-open");
+          const btn = dropdown.querySelector(".nav-more-btn");
+          if (btn) btn.setAttribute("aria-expanded", "false");
+        });
+      };
+
+      dropdowns.forEach((dropdown) => {
+        const btn = dropdown.querySelector(".nav-more-btn");
+        if (!btn) return;
+
+        const setOpen = (open) => {
+          if (open) closeAllDropdowns(dropdown);
+          dropdown.classList.toggle("is-open", open);
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
         };
 
-        moreBtn.addEventListener("click", (event) => {
+        btn.addEventListener("click", (event) => {
           event.stopPropagation();
-          setMoreOpen(!more.classList.contains("is-open"));
+          setOpen(!dropdown.classList.contains("is-open"));
         });
 
-        more.querySelectorAll("a").forEach((link) => {
-          link.addEventListener("click", () => setMoreOpen(false));
+        dropdown.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => setOpen(false));
         });
+      });
 
-        document.addEventListener("click", (event) => {
-          if (!more.contains(event.target)) setMoreOpen(false);
-        });
+      document.addEventListener("click", (event) => {
+        if (!dropdowns.some((dropdown) => dropdown.contains(event.target))) {
+          closeAllDropdowns();
+        }
+      });
 
-        document.addEventListener("keydown", (event) => {
-          if (event.key === "Escape") setMoreOpen(false);
-        });
-      }
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeAllDropdowns();
+      });
     })();
 
     (function () {
