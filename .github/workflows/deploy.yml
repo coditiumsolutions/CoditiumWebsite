@@ -1,0 +1,76 @@
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-coditium-com
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Deploy coditium.com
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup SSH
+        env:
+          HOSTINGER_SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+          HOST: ${{ vars.HOSTINGER_HOST }}
+          PORT: ${{ vars.HOSTINGER_PORT }}
+        run: |
+          set -euo pipefail
+          test -n "${HOSTINGER_SSH_KEY:-}" || { echo "Missing secret HOSTINGER_SSH_KEY"; exit 1; }
+          test -n "${HOST:-}" || { echo "Missing variable HOSTINGER_HOST"; exit 1; }
+          test -n "${PORT:-}" || { echo "Missing variable HOSTINGER_PORT"; exit 1; }
+
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$HOSTINGER_SSH_KEY" > ~/.ssh/hostinger_key
+          chmod 600 ~/.ssh/hostinger_key
+          ssh-keyscan -p "$PORT" -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
+
+      - name: Deploy site (coditium.com only)
+        env:
+          HOST: ${{ vars.HOSTINGER_HOST }}
+          PORT: ${{ vars.HOSTINGER_PORT }}
+          USER: ${{ vars.HOSTINGER_USER }}
+          REMOTE_PATH: ${{ vars.HOSTINGER_PATH }}
+        run: |
+          set -euo pipefail
+          test -n "${USER:-}" || { echo "Missing variable HOSTINGER_USER"; exit 1; }
+          test -n "${REMOTE_PATH:-}" || { echo "Missing variable HOSTINGER_PATH"; exit 1; }
+
+          # Safety: only allow this exact Hostinger path
+          if [ "$REMOTE_PATH" != "domains/coditium.com/public_html" ]; then
+            echo "Refusing deploy: REMOTE_PATH must be domains/coditium.com/public_html"
+            exit 1
+          fi
+
+          rsync -avz --delete \
+            -e "ssh -i ~/.ssh/hostinger_key -p ${PORT} -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            --exclude '.git/' \
+            --exclude '.github/' \
+            --exclude '.hostinger/' \
+            --exclude '.DS_Store' \
+            --exclude 'indexbackup.html' \
+            --exclude '.gitignore' \
+            ./ "${USER}@${HOST}:${REMOTE_PATH}/"
+
+      - name: Verify remote index
+        env:
+          HOST: ${{ vars.HOSTINGER_HOST }}
+          PORT: ${{ vars.HOSTINGER_PORT }}
+          USER: ${{ vars.HOSTINGER_USER }}
+          REMOTE_PATH: ${{ vars.HOSTINGER_PATH }}
+        run: |
+          set -euo pipefail
+          ssh -i ~/.ssh/hostinger_key -p "$PORT" -o IdentitiesOnly=yes \
+            "${USER}@${HOST}" \
+            "test -f ${REMOTE_PATH}/index.html && grep -q 'Building Intelligent Software' ${REMOTE_PATH}/index.html && echo DEPLOY_OK"
