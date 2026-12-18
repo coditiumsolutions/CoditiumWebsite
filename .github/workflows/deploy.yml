@@ -34,7 +34,31 @@ jobs:
           chmod 700 ~/.ssh
           printf '%s\n' "$HOSTINGER_SSH_KEY" > ~/.ssh/hostinger_key
           chmod 600 ~/.ssh/hostinger_key
-          ssh-keyscan -p "$PORT" -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
+
+          # Prefer accept-new; keyscan can fail from Actions IPs
+          {
+            echo "Host hostinger-deploy"
+            echo "  HostName ${HOST}"
+            echo "  Port ${PORT}"
+            echo "  User none"
+            echo "  IdentityFile ~/.ssh/hostinger_key"
+            echo "  IdentitiesOnly yes"
+            echo "  StrictHostKeyChecking accept-new"
+            echo "  ConnectTimeout 30"
+            echo "  ServerAliveInterval 15"
+            echo "  ServerAliveCountMax 3"
+            echo "  ConnectionAttempts 3"
+          } > ~/.ssh/config
+          chmod 600 ~/.ssh/config
+
+          for i in 1 2 3 4 5; do
+            if ssh-keyscan -p "$PORT" -T 30 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null; then
+              echo "Host key cached"
+              break
+            fi
+            echo "ssh-keyscan attempt $i failed; retrying..."
+            sleep $((i * 5))
+          done
 
       - name: Deploy site (coditium.com only)
         env:
@@ -53,15 +77,27 @@ jobs:
             exit 1
           fi
 
-          rsync -avz --delete \
-            -e "ssh -i ~/.ssh/hostinger_key -p ${PORT} -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
-            --exclude '.git/' \
-            --exclude '.github/' \
-            --exclude '.hostinger/' \
-            --exclude '.DS_Store' \
-            --exclude 'indexbackup.html' \
-            --exclude '.gitignore' \
-            ./ "${USER}@${HOST}:${REMOTE_PATH}/"
+          SSH_OPTS="-i ~/.ssh/hostinger_key -p ${PORT} -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=30 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -o ConnectionAttempts=3"
+
+          for i in 1 2 3 4 5; do
+            echo "Deploy attempt $i..."
+            if rsync -avz --delete \
+              -e "ssh ${SSH_OPTS}" \
+              --exclude '.git/' \
+              --exclude '.github/' \
+              --exclude '.hostinger/' \
+              --exclude '.DS_Store' \
+              --exclude 'indexbackup.html' \
+              --exclude '.gitignore' \
+              ./ "${USER}@${HOST}:${REMOTE_PATH}/"; then
+              echo "Rsync OK"
+              exit 0
+            fi
+            echo "Rsync failed (attempt $i); waiting before retry..."
+            sleep $((i * 10))
+          done
+          echo "Deploy failed after retries"
+          exit 1
 
       - name: Verify remote index
         env:
@@ -71,6 +107,12 @@ jobs:
           REMOTE_PATH: ${{ vars.HOSTINGER_PATH }}
         run: |
           set -euo pipefail
-          ssh -i ~/.ssh/hostinger_key -p "$PORT" -o IdentitiesOnly=yes \
-            "${USER}@${HOST}" \
-            "test -f ${REMOTE_PATH}/index.html && grep -q 'Building Intelligent Software' ${REMOTE_PATH}/index.html && echo DEPLOY_OK"
+          SSH_OPTS="-i ~/.ssh/hostinger_key -p ${PORT} -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=30 -o ConnectionAttempts=3"
+          for i in 1 2 3; do
+            if ssh $SSH_OPTS "${USER}@${HOST}" \
+              "test -f ${REMOTE_PATH}/index.html && grep -q 'Building Intelligent Software' ${REMOTE_PATH}/index.html && echo DEPLOY_OK"; then
+              exit 0
+            fi
+            sleep $((i * 5))
+          done
+          exit 1
