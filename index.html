@@ -226,6 +226,20 @@
       width: auto;
     }
 
+    .brand .logo-scrolled {
+      display: none;
+    }
+
+    .site-header.is-scrolled .brand .logo-default,
+    .site-header.is-nav-open .brand .logo-default {
+      display: none;
+    }
+
+    .site-header.is-scrolled .brand .logo-scrolled,
+    .site-header.is-nav-open .brand .logo-scrolled {
+      display: block;
+    }
+
     .nav-links a,
     .guide-link {
       font-size: 0.92rem;
@@ -1299,7 +1313,8 @@
       <div class="nav-wrap">
         <div class="nav-left">
           <a class="brand" href="index.html" aria-label="Coditium">
-            <img src="images/logonew.png" alt="Coditium" width="160" height="160" />
+            <img class="logo-default" src="images/logonew.png" alt="Coditium" width="160" height="160" />
+            <img class="logo-scrolled" src="images/logo2.webp" alt="Coditium" width="160" height="160" />
           </a>
           <nav class="nav-links" aria-label="Primary">
             <a href="index.html">Home</a>
