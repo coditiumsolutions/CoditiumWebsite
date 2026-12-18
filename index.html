@@ -555,6 +555,15 @@
       font-weight: 400;
     }
 
+    .hero-rotate {
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .hero-rotate.is-fading {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
@@ -1702,13 +1711,15 @@
           <div class="hero-grid">
             <div class="hero-copy">
               <!-- <div class="eyebrow">Coditium software house:</div> -->
-              <h1>
-                Building Intelligent Software. Empowering Digital Growth.
-                <span class="subheadline">
-                  We craft scalable web, mobile, AI, and enterprise solutions that turn
-                  ideas into exceptional digital experiences.
-                </span>
-              </h1>
+              <div class="hero-rotate" id="hero-rotate" aria-live="polite">
+                <h1>
+                  <span id="hero-title">The Best Property Management System in Pakistan</span>
+                  <span class="subheadline" id="hero-subtitle">
+                    Manage residential, commercial, and mixed-use properties with a
+                    powerful, secure, and intelligent all-in-one platform.
+                  </span>
+                </h1>
+              </div>
 
               <div class="hero-actions">
                 <a class="hero-btn primary" href="#products">
@@ -2589,6 +2600,64 @@
         document.addEventListener("keydown", (event) => {
           if (event.key === "Escape") setMoreOpen(false);
         });
+      }
+    })();
+
+    (function () {
+      const wrap = document.getElementById("hero-rotate");
+      const titleEl = document.getElementById("hero-title");
+      const subtitleEl = document.getElementById("hero-subtitle");
+      if (!wrap || !titleEl || !subtitleEl) return;
+
+      const heroMessages = [
+        {
+          title: "The Best Property Management System in Pakistan",
+          subtitle:
+            "Manage residential, commercial, and mixed-use properties with a powerful, secure, and intelligent all-in-one platform.",
+        },
+        {
+          title: "Modern PMS for Modern Property Operations",
+          subtitle:
+            "Automate property management, tenant services, billing, maintenance, and reporting from a single dashboard.",
+        },
+        {
+          title: "Transform the Way You Manage Properties",
+          subtitle:
+            "Increase efficiency, reduce manual work, and deliver exceptional service with smart digital workflows.",
+        },
+        {
+          title: "One Platform. Complete Property Control.",
+          subtitle:
+            "From inventory and leases to maintenance requests, finance, and analytics—everything you need in one solution.",
+        },
+        {
+          title: "Built for the Future of Real Estate",
+          subtitle:
+            "Cloud-powered, scalable, and AI-ready property management software designed for housing societies, apartments, plazas, and commercial buildings.",
+        },
+      ];
+
+      const ROTATE_MS = 3000;
+      const FADE_MS = 280;
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let index = 0;
+
+      function render(message) {
+        titleEl.textContent = message.title;
+        subtitleEl.textContent = message.subtitle;
+      }
+
+      function showNext() {
+        wrap.classList.add("is-fading");
+        window.setTimeout(() => {
+          index = (index + 1) % heroMessages.length;
+          render(heroMessages[index]);
+          wrap.classList.remove("is-fading");
+        }, FADE_MS);
+      }
+
+      if (!prefersReducedMotion.matches) {
+        window.setInterval(showNext, ROTATE_MS);
       }
     })();
 
