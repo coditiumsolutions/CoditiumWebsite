@@ -14,20 +14,23 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="icon" href="images/coditumlogo.png" type="image/png" />
+  <link rel="icon" href="images/logo.png" type="image/png" />
   <style>
     :root {
-      --page-bg: #f6f9fc;
-      --surface: #ffffff;
-      --text: #0a2540;
-      --muted: #425466;
-      --line: #e4e8ee;
-      --primary: #635bff;
-      --primary-dark: #5849ff;
-      --headline-soft: #55708d;
-      --shadow: 0 32px 70px rgba(10, 37, 64, 0.08);
+      --page-bg: #070910;
+      --surface: #0e1220;
+      --text: #e8ecf7;
+      --muted: #98a2c0;
+      --line: #222a42;
+      --primary: #59d2ff;
+      --primary-dark: #b46bff;
+      --accent: #ff5fa8;
+      --headline-soft: #98a2c0;
+      --shadow: 0 32px 70px rgba(0, 0, 0, 0.45);
+      --grad: linear-gradient(100deg, #59d2ff, #b46bff, #ff5fa8);
       --container: 1240px;
-      --header-h: 96px;
+      --header-h: 68px;
+      color-scheme: dark;
     }
 
     * {
@@ -47,7 +50,7 @@
     body {
       font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
       color: var(--text);
-      background: linear-gradient(180deg, #fbfcfe 0%, var(--page-bg) 100%);
+      background: var(--page-bg);
       overflow-x: hidden;
     }
 
@@ -71,6 +74,7 @@
       z-index: 0;
       display: block;
       pointer-events: none;
+      background: transparent;
     }
 
     .site-header {
@@ -84,11 +88,11 @@
 
     .site-header.is-scrolled,
     .site-header.is-nav-open {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(7, 9, 16, 0.88);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom-color: var(--line);
-      box-shadow: 0 8px 24px rgba(10, 37, 64, 0.06);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
     .nav-wrap,
@@ -106,8 +110,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 28px;
-      padding: 2px 0 4px;
-      min-height: 0;
+      padding: 14px 0;
+      min-height: var(--header-h);
     }
 
     .nav-left,
@@ -120,7 +124,6 @@
 
     .nav-links {
       gap: 16px;
-      flex-wrap: wrap;
     }
 
     .nav-toggle {
@@ -130,10 +133,10 @@
       width: 42px;
       height: 42px;
       padding: 0;
-      border: 1px solid #eceff3;
+      border: 1px solid var(--line);
       border-radius: 8px;
-      background: #ffffff;
-      box-shadow: 0 8px 20px rgba(10, 37, 64, 0.06);
+      background: var(--surface);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
       cursor: pointer;
       flex-shrink: 0;
     }
@@ -142,7 +145,7 @@
       display: block;
       width: 18px;
       height: 2px;
-      background: #0a2540;
+      background: var(--text);
       position: relative;
     }
 
@@ -153,7 +156,7 @@
       left: 0;
       width: 18px;
       height: 2px;
-      background: #0a2540;
+      background: var(--text);
     }
 
     .nav-toggle-bars::before { top: -6px; }
@@ -182,25 +185,25 @@
       align-items: center;
       line-height: 0;
       flex-shrink: 0;
-      background: transparent;
     }
 
     .brand img {
       display: block;
-      height: 84px;
+      height: 52px;
       width: auto;
-      background: transparent;
-      mix-blend-mode: normal;
     }
 
     .nav-links a,
     .guide-link {
       font-size: 0.92rem;
       font-weight: 600;
-      color: #000000;
+      color: var(--muted);
       white-space: nowrap;
-      line-height: 1.2;
-      padding: 0;
+    }
+
+    .nav-links a:hover,
+    .guide-link:hover {
+      color: var(--text);
     }
 
     .nav-links a::after {
@@ -208,33 +211,13 @@
     }
 
     .guide-link {
-      color: #355070;
+      color: var(--muted);
     }
 
     .nav-actions {
       display: flex;
       align-items: center;
       gap: 10px;
-    }
-
-    .nav-contact {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-right: 4px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #000000;
-      white-space: nowrap;
-    }
-
-    .nav-contact a {
-      color: inherit;
-      transition: color 160ms ease;
-    }
-
-    .nav-contact a:hover {
-      color: var(--primary);
     }
 
     .nav-icon {
@@ -244,16 +227,17 @@
       width: 40px;
       height: 40px;
       border-radius: 8px;
-      border: 1px solid #eceff3;
-      background: rgba(255, 255, 255, 0.72);
-      color: #0a2540;
+      border: 1px solid var(--line);
+      background: rgba(14, 18, 32, 0.72);
+      color: var(--text);
       transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease, border-color 160ms ease;
     }
 
     .nav-icon:hover {
       transform: translateY(-1px);
-      box-shadow: 0 8px 20px rgba(10, 37, 64, 0.08);
-      background: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      background: var(--surface);
+      border-color: var(--primary);
     }
 
     .nav-icon svg {
@@ -290,30 +274,25 @@
     .nav-btn.primary,
     .hero-btn.primary,
     .product-btn.primary {
-      background: linear-gradient(180deg, #6d63ff 0%, var(--primary) 100%);
-      color: #ffffff;
-      box-shadow: 0 12px 28px rgba(99, 91, 255, 0.28);
+      background: var(--grad);
+      color: #07090f;
+      box-shadow: 0 12px 28px rgba(89, 210, 255, 0.22);
     }
 
     .hero-stage {
       position: relative;
       z-index: 2;
-      padding: 0;
-      min-height: calc(100svh - var(--header-h));
-      display: flex;
-      align-items: stretch;
+      padding: 0 0 36px;
+      min-height: calc(640px + var(--header-h));
     }
 
     .hero-card {
       position: relative;
-      flex: 1;
-      min-height: calc(100svh - var(--header-h));
+      min-height: 640px;
       background: transparent;
       border: 0;
       box-shadow: none;
       overflow: visible;
-      display: flex;
-      align-items: stretch;
     }
 
     .hero-grid {
@@ -321,22 +300,14 @@
       z-index: 2;
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      min-height: 100%;
-      width: 100%;
-      align-content: stretch;
+      min-height: 640px;
     }
 
     .hero-copy {
-      padding: 24px 26px 48px 40px;
+      padding: 88px 26px 56px 0;
       position: relative;
       z-index: 3;
       max-width: 720px;
-      width: 100%;
-      min-height: calc(100svh - var(--header-h));
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      box-sizing: border-box;
     }
 
     .eyebrow {
@@ -344,7 +315,7 @@
       margin-bottom: 26px;
       font-size: 0.95rem;
       font-weight: 600;
-      color: #2f4b6d;
+      color: var(--primary);
     }
 
     h1 {
@@ -357,90 +328,54 @@
       color: var(--text);
     }
 
-    .hero-typewriter {
-      margin-top: 0;
-      max-width: 38rem;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .hero-text-track {
-      display: flex;
-      width: 100%;
-      transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
-    }
-
-    .hero-text-slide {
-      flex: 0 0 100%;
-      width: 100%;
-      min-width: 100%;
-      box-sizing: border-box;
-      opacity: 0.35;
-      transform: translateY(8px);
-      transition: opacity 450ms ease, transform 450ms ease;
-      pointer-events: none;
-    }
-
-    .hero-text-slide.is-active {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-
-    .hero-type-title {
-      margin: 0;
-      max-width: 38rem;
-      font-size: clamp(1.48rem, 2.35vw, 2.05rem);
-      line-height: 1.25;
-      letter-spacing: -0.035em;
-      font-weight: 600;
-      color: #000000;
-    }
-
-    .hero-type-subtitle {
-      margin: 1.15em 0 0;
-      font-size: clamp(1.06rem, 1.3vw, 1.18rem);
-      line-height: 1.45;
-      color: #000000;
+    .subheadline {
+      display: block;
+      margin-top: 0.18em;
+      font-size: 0.78em;
+      line-height: 1.35;
+      color: var(--headline-soft);
+      max-width: 36rem;
       font-weight: 400;
-      max-width: 34rem;
-    }
-
-    .hero-text-dots {
-      display: flex;
-      gap: 8px;
-      margin-top: 18px;
-    }
-
-    .hero-text-dot {
-      width: 8px;
-      height: 8px;
-      padding: 0;
-      border: 0;
-      border-radius: 999px;
-      background: #c9d3df;
-      cursor: pointer;
-      transition: width 200ms ease, background-color 200ms ease;
-    }
-
-    .hero-text-dot.is-active {
-      width: 22px;
-      background: var(--primary);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .hero-text-track,
-      .hero-text-slide {
-        transition: none;
-      }
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-top: 72px;
+      margin-top: 24px;
+    }
+
+    .shapes {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      position: relative;
+      z-index: 3;
+    }
+
+    .shapes button {
+      font: inherit;
+      color: var(--text);
+      background: rgba(14, 18, 32, 0.7);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: border-color 160ms ease, color 160ms ease;
+    }
+
+    .shapes button:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .shapes button.on {
+      border-color: var(--primary);
+      color: var(--primary);
     }
 
     .hero-btn {
@@ -452,10 +387,16 @@
 
     .hero-btn.secondary,
     .product-btn.secondary {
-      background: #ffffff;
+      background: transparent;
+      color: var(--text);
+      border-color: var(--line);
+      box-shadow: none;
+    }
+
+    .hero-btn.secondary:hover,
+    .product-btn.secondary:hover {
+      border-color: var(--primary);
       color: var(--primary);
-      border-color: #cfd7e3;
-      box-shadow: 0 8px 22px rgba(10, 37, 64, 0.05);
     }
 
     .hero-btn .arrow,
@@ -473,46 +414,14 @@
       position: relative;
       z-index: 2;
       padding: 72px 0 96px;
-      background: #ffffff;
+      background: var(--page-bg);
       overflow: hidden;
       scroll-margin-top: calc(var(--header-h) + 12px);
     }
 
     .product-section + .product-section {
-      padding-top: 72px;
-      background: #fbfcfe;
-    }
-
-    .product-section::before,
-    .site-footer::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 50%;
-      z-index: 3;
-      width: min(calc(100% - 64px), var(--container));
-      height: 1px;
-      transform: translateX(-50%);
-      pointer-events: none;
-      background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(228, 232, 238, 0.55) 12%,
-        rgba(99, 91, 255, 0.28) 50%,
-        rgba(228, 232, 238, 0.55) 88%,
-        transparent 100%
-      );
-    }
-
-    .site-footer::before {
-      background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(201, 215, 232, 0.12) 12%,
-        rgba(109, 99, 255, 0.42) 50%,
-        rgba(201, 215, 232, 0.12) 88%,
-        transparent 100%
-      );
+      padding-top: 24px;
+      background: #0a0d16;
     }
 
     .product-section::after {
@@ -525,12 +434,12 @@
       pointer-events: none;
       z-index: 0;
       background:
-        radial-gradient(ellipse 120% 90% at 100% 100%, rgba(255, 184, 77, 0.34) 0%, rgba(255, 184, 77, 0) 55%),
-        radial-gradient(ellipse 100% 75% at 92% 88%, rgba(255, 107, 74, 0.26) 0%, rgba(255, 107, 74, 0) 52%),
-        radial-gradient(ellipse 90% 70% at 98% 72%, rgba(255, 79, 154, 0.2) 0%, rgba(255, 79, 154, 0) 50%),
-        radial-gradient(ellipse 85% 65% at 88% 58%, rgba(179, 92, 255, 0.16) 0%, rgba(179, 92, 255, 0) 48%),
-        radial-gradient(ellipse 80% 55% at 100% 35%, rgba(90, 143, 255, 0.14) 0%, rgba(90, 143, 255, 0) 46%),
-        radial-gradient(ellipse 70% 45% at 95% 12%, rgba(255, 122, 209, 0.1) 0%, rgba(255, 122, 209, 0) 42%);
+        radial-gradient(ellipse 120% 90% at 100% 100%, rgba(89, 210, 255, 0.22) 0%, rgba(89, 210, 255, 0) 55%),
+        radial-gradient(ellipse 100% 75% at 92% 88%, rgba(180, 107, 255, 0.2) 0%, rgba(180, 107, 255, 0) 52%),
+        radial-gradient(ellipse 90% 70% at 98% 72%, rgba(255, 95, 168, 0.18) 0%, rgba(255, 95, 168, 0) 50%),
+        radial-gradient(ellipse 85% 65% at 88% 58%, rgba(180, 107, 255, 0.14) 0%, rgba(180, 107, 255, 0) 48%),
+        radial-gradient(ellipse 80% 55% at 100% 35%, rgba(89, 210, 255, 0.12) 0%, rgba(89, 210, 255, 0) 46%),
+        radial-gradient(ellipse 70% 45% at 95% 12%, rgba(255, 95, 168, 0.1) 0%, rgba(255, 95, 168, 0) 42%);
       /* Wide at bottom-right, tapers toward top and inward (left) */
       clip-path: polygon(100% 0%, 100% 100%, 0% 100%, 58% 0%);
       -webkit-clip-path: polygon(100% 0%, 100% 100%, 0% 100%, 58% 0%);
@@ -597,7 +506,7 @@
       padding-left: 28px;
       font-size: 0.98rem;
       line-height: 1.45;
-      color: #2a425c;
+      color: var(--muted);
       font-weight: 500;
     }
 
@@ -609,8 +518,8 @@
       width: 14px;
       height: 14px;
       border-radius: 50%;
-      background: linear-gradient(180deg, #6d63ff 0%, var(--primary) 100%);
-      box-shadow: 0 0 0 4px rgba(99, 91, 255, 0.15);
+      background: var(--grad);
+      box-shadow: 0 0 0 4px rgba(89, 210, 255, 0.15);
     }
 
     .product-actions {
@@ -630,7 +539,7 @@
       position: relative;
       border-radius: 18px;
       overflow: hidden;
-      background: #0a2540;
+      background: #070910;
       box-shadow: var(--shadow);
       aspect-ratio: 16 / 11;
       min-height: 280px;
@@ -664,6 +573,11 @@
       object-fit: contain;
       object-position: center;
       display: block;
+    }
+
+    .slide img {
+      transform: scale(1.14);
+      transform-origin: center center;
     }
 
     .slider-dots {
@@ -700,7 +614,7 @@
       z-index: 3;
       padding: 8px 12px;
       border-radius: 8px;
-      background: rgba(10, 37, 64, 0.72);
+      background: rgba(7, 9, 16, 0.78);
       color: #ffffff;
       font-size: 0.82rem;
       font-weight: 600;
@@ -711,9 +625,10 @@
     .site-footer {
       position: relative;
       z-index: 2;
-      background: #0a2540;
-      color: #c9d7e8;
+      background: #070910;
+      color: var(--muted);
       padding: 56px 0 28px;
+      border-top: 1px solid var(--line);
       scroll-margin-top: calc(var(--header-h) + 12px);
     }
 
@@ -728,16 +643,15 @@
       display: inline-block;
       margin: 0 0 14px;
       line-height: 0;
-      background: transparent;
     }
 
     .footer-brand img {
       display: block;
-      height: 84px;
+      height: 72px;
       width: auto;
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 8px;
+      border-radius: 0;
+      background: transparent;
+      padding: 0;
       box-sizing: content-box;
     }
 
@@ -746,7 +660,7 @@
       max-width: 28rem;
       font-size: 0.98rem;
       line-height: 1.55;
-      color: #8aa0b8;
+      color: var(--muted);
     }
 
     .footer-contact h3 {
@@ -755,7 +669,7 @@
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: #ffffff;
+      color: var(--text);
     }
 
     .footer-links {
@@ -772,12 +686,12 @@
       gap: 12px;
       font-size: 1rem;
       font-weight: 600;
-      color: #e8eef5;
+      color: var(--text);
       transition: color 160ms ease;
     }
 
     .footer-links a:hover {
-      color: #ffffff;
+      color: var(--primary);
     }
 
     .footer-links svg {
@@ -798,9 +712,9 @@
       width: min(calc(100% - 64px), var(--container));
       margin: 36px auto 0;
       padding-top: 20px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-top: 1px solid var(--line);
       font-size: 0.88rem;
-      color: #7a91a8;
+      color: var(--muted);
     }
 
     .modal-overlay {
@@ -830,10 +744,10 @@
       width: min(100%, 520px);
       max-height: none;
       overflow: hidden;
-      background: #ffffff;
+      background: #070910;
       border: 1px solid var(--line);
       border-radius: 18px;
-      box-shadow: 0 28px 80px rgba(10, 37, 64, 0.22);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
       transform: translateY(12px) scale(0.98);
       transition: transform 180ms ease;
     }
@@ -867,10 +781,10 @@
     .modal-close {
       width: 32px;
       height: 32px;
-      border: 1px solid #eceff3;
+      border: 1px solid var(--line);
       border-radius: 8px;
-      background: #ffffff;
-      color: #0a2540;
+      background: var(--page-bg);
+      color: var(--text);
       font-size: 1.2rem;
       line-height: 1;
       cursor: pointer;
@@ -878,7 +792,8 @@
     }
 
     .modal-close:hover {
-      background: #f4f6f9;
+      background: #161b2e;
+      border-color: var(--primary);
     }
 
     .modal-form {
@@ -901,20 +816,20 @@
     .form-field label {
       font-size: 0.78rem;
       font-weight: 700;
-      color: #2a425c;
+      color: var(--muted);
     }
 
     .form-field input,
     .form-field select,
     .form-field textarea {
       width: 100%;
-      border: 1px solid #d7dee8;
+      border: 1px solid var(--line);
       border-radius: 8px;
       padding: 9px 10px;
       font: inherit;
       font-size: 0.9rem;
       color: var(--text);
-      background: #fbfcfe;
+      background: var(--page-bg);
       outline: none;
       transition: border-color 160ms ease, box-shadow 160ms ease;
     }
@@ -930,8 +845,8 @@
     .form-field select:focus,
     .form-field textarea:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(99, 91, 255, 0.16);
-      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(89, 210, 255, 0.18);
+      background: #0a0d16;
     }
 
     .hp-field {
@@ -969,9 +884,9 @@
     }
 
     .form-actions .nav-btn.secondary {
-      background: #ffffff;
-      color: var(--primary);
-      border-color: #cfd7e3;
+      background: transparent;
+      color: var(--text);
+      border-color: var(--line);
     }
 
     .form-actions .nav-btn:disabled {
@@ -984,16 +899,14 @@
       overflow: hidden;
     }
 
-    @media (max-width: 1200px) {
-      .nav-contact {
-        display: none;
-      }
-    }
-
     @media (max-width: 1080px) {
+      .hero-card {
+        min-height: 580px;
+      }
+
       .hero-copy {
         max-width: 78%;
-        padding: 24px 0 40px 32px;
+        padding: 72px 0 42px;
       }
 
       .nav-links {
@@ -1030,17 +943,6 @@
     }
 
     @media (max-width: 860px) {
-      .nav-wrap,
-      .nav-left,
-      .nav-right {
-        align-items: center;
-      }
-
-      .nav-right,
-      .nav-links {
-        padding-top: 0;
-      }
-
       .nav-links,
       .guide-link {
         display: none;
@@ -1063,8 +965,8 @@
         padding: 12px;
         border: 1px solid var(--line);
         border-radius: 14px;
-        background: rgba(255, 255, 255, 0.98);
-        box-shadow: 0 18px 40px rgba(10, 37, 64, 0.12);
+        background: rgba(14, 18, 32, 0.98);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
         z-index: 60;
       }
 
@@ -1079,41 +981,21 @@
         border-radius: 10px;
         font-size: 0.95rem;
         font-weight: 600;
-        color: #000000;
+        color: var(--text);
       }
 
       .nav-mobile a:hover,
       .nav-mobile a:focus-visible {
-        background: #f4f6f9;
+        background: rgba(89, 210, 255, 0.08);
         outline: none;
       }
 
       .nav-mobile-contact {
         display: flex;
-        flex-direction: column;
         gap: 10px;
         margin-top: 8px;
         padding-top: 12px;
         border-top: 1px solid var(--line);
-      }
-
-      .nav-mobile-contact-text {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        font-size: 0.9rem;
-        font-weight: 600;
-        color: #355070;
-      }
-
-      .nav-mobile-contact-text a {
-        display: block;
-        padding: 10px 12px;
-      }
-
-      .nav-mobile-contact .nav-icon-row {
-        display: flex;
-        gap: 10px;
       }
 
       .nav-mobile-contact .nav-icon {
@@ -1135,8 +1017,8 @@
       }
 
       .nav-wrap {
-        padding-top: 2px;
-        padding-bottom: 4px;
+        padding-top: 10px;
+        padding-bottom: 10px;
         gap: 12px;
       }
 
@@ -1146,7 +1028,7 @@
       }
 
       .brand img {
-        height: 62px;
+        height: 44px;
       }
 
       .nav-btn {
@@ -1156,26 +1038,25 @@
 
       .hero-stage {
         padding-bottom: 0;
-        min-height: calc(100svh - var(--header-h));
+        min-height: calc(82svh - var(--header-h));
       }
 
       .hero-card {
-        min-height: calc(100svh - var(--header-h));
+        min-height: calc(82svh - var(--header-h));
         display: flex;
-        align-items: stretch;
+        align-items: center;
       }
 
       .hero-grid {
-        min-height: 100%;
+        min-height: calc(82svh - var(--header-h) - 32px);
         width: 100%;
-        align-content: stretch;
+        align-content: center;
       }
 
       .hero-copy {
         max-width: 100%;
-        min-height: calc(100svh - var(--header-h));
-        padding: 20px 0 40px 24px;
-        justify-content: center;
+        padding: 40px 0 44px;
+        padding-right: 0;
       }
 
       h1 {
@@ -1184,25 +1065,15 @@
         letter-spacing: -0.045em;
       }
 
-      .hero-typewriter {
-        margin-top: 0;
-      }
-
-      .hero-type-title {
-        font-size: clamp(1.32rem, 5.5vw, 1.7rem);
-        color: #000000;
-      }
-
-      .hero-type-subtitle {
-        margin-top: 1.15em;
-        font-size: 1.1rem;
-        line-height: 1.45;
+      .subheadline {
+        margin-top: 0.4em;
+        font-size: 0.92rem;
+        line-height: 1.5;
         max-width: none;
-        color: #000000;
       }
 
       .hero-actions {
-        margin-top: 72px;
+        margin-top: 32px;
         gap: 14px;
       }
 
@@ -1223,32 +1094,7 @@
       }
 
       .product-section + .product-section {
-        padding-top: 48px;
-      }
-
-      .product-section::before,
-      .site-footer::before {
-        width: min(calc(100% - 28px), var(--container));
-        height: 2px;
-        background: linear-gradient(
-          90deg,
-          transparent 0%,
-          rgba(228, 232, 238, 0.95) 8%,
-          rgba(99, 91, 255, 0.55) 50%,
-          rgba(228, 232, 238, 0.95) 92%,
-          transparent 100%
-        );
-      }
-
-      .site-footer::before {
-        background: linear-gradient(
-          90deg,
-          transparent 0%,
-          rgba(201, 215, 232, 0.28) 8%,
-          rgba(109, 99, 255, 0.7) 50%,
-          rgba(201, 215, 232, 0.28) 92%,
-          transparent 100%
-        );
+        padding-top: 8px;
       }
 
       .product-slider {
@@ -1322,7 +1168,7 @@
       }
 
       .brand img {
-        height: 54px;
+        height: 40px;
       }
 
       .nav-actions {
@@ -1341,9 +1187,7 @@
       }
 
       .hero-copy {
-        padding: 16px 0 36px 20px;
-        min-height: calc(100svh - var(--header-h));
-        justify-content: center;
+        padding: 32px 0 40px;
       }
 
       .eyebrow {
@@ -1356,24 +1200,13 @@
         line-height: 1.16;
       }
 
-      .hero-typewriter {
-        margin-top: 0;
-      }
-
-      .hero-type-title {
-        font-size: clamp(1.22rem, 5.2vw, 1.48rem);
-        color: #000000;
-      }
-
-      .hero-type-subtitle {
-        margin-top: 1.15em;
-        font-size: 1.05rem;
-        line-height: 1.45;
-        color: #000000;
+      .subheadline {
+        font-size: 0.88rem;
+        line-height: 1.5;
       }
 
       .hero-actions {
-        margin-top: 64px;
+        margin-top: 28px;
       }
 
       .hero-btn,
@@ -1403,8 +1236,8 @@
       }
 
       #hero-webgl {
-        height: 100svh;
-        min-height: 100svh;
+        height: 82svh;
+        min-height: 82svh;
       }
     }
 
@@ -1433,7 +1266,7 @@
       <div class="nav-wrap">
         <div class="nav-left">
           <a class="brand" href="index.html" aria-label="Coditium">
-            <img src="images/coditumlogo.png" alt="Coditium" width="252" height="84" />
+            <img src="images/logonew.png" alt="Coditium" width="160" height="160" />
           </a>
           <nav class="nav-links" aria-label="Primary">
             <a href="index.html">Home</a>
@@ -1448,12 +1281,9 @@
 
         <div class="nav-right">
           <div class="nav-actions">
-            <div class="nav-contact" aria-label="Contact">
-              <a href="mailto:info@coditium.com">info@coditium.com</a>
-            </div>
             <a
               class="nav-icon"
-              href="mailto:info@coditium.com"
+              href="mailto:coditiumpms@gmail.com"
               aria-label="Email Coditium"
               title="Email"
             >
@@ -1474,17 +1304,20 @@
             </a>
             <a
               class="nav-icon whatsapp"
-              href="https://wa.me/923335191392"
+              href="https://wa.me/923052848987"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="WhatsApp 0333-5191392"
-              title="WhatsApp 0333-5191392"
+              aria-label="WhatsApp Coditium"
+              title="WhatsApp"
             >
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path
                   d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.99.57 3.84 1.56 5.42L2 22l4.93-1.61a9.9 9.9 0 0 0 5.11 1.41h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2Zm5.76 13.99c-.24.67-1.39 1.23-1.94 1.31-.5.07-1.13.1-1.83-.11-.42-.14-.97-.31-1.67-.61-2.94-1.27-4.85-4.2-5-4.39-.14-.19-1.19-1.58-1.19-3.01 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.57c.18 0 .42-.07.66.5.24.59.82 2.01.89 2.16.07.14.12.32.02.51-.1.2-.14.32-.29.5-.14.17-.31.39-.44.52-.14.14-.29.29-.12.56.16.28.73 1.2 1.56 1.94 1.07.96 1.97 1.26 2.25 1.4.28.14.44.12.61-.07.16-.19.7-.81.89-1.09.19-.28.38-.23.64-.14.27.1 1.69.8 1.98.94.29.14.48.21.55.33.07.12.07.69-.17 1.36Z"
                 />
               </svg>
+            </a>
+            <a class="nav-btn primary" href="#contact-modal" id="open-contact-modal" data-open-contact>
+              Contact sales
             </a>
             <button
               class="nav-toggle"
@@ -1509,46 +1342,41 @@
           <a href="#pos">POS &amp; Inventory</a>
           <a href="#contact-modal" data-open-contact>Contact sales</a>
           <div class="nav-mobile-contact">
-            <div class="nav-mobile-contact-text">
-              <a href="mailto:info@coditium.com">info@coditium.com</a>
-            </div>
-            <div class="nav-icon-row">
-              <a
-                class="nav-icon"
-                href="mailto:info@coditium.com"
-                aria-label="Email Coditium"
-                title="Email"
-              >
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path
-                    d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-11Z"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                  />
-                  <path
-                    d="m6 7 6 5 6-5"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </a>
-              <a
-                class="nav-icon whatsapp"
-                href="https://wa.me/923335191392"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp 0333-5191392"
-                title="WhatsApp 0333-5191392"
-              >
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.99.57 3.84 1.56 5.42L2 22l4.93-1.61a9.9 9.9 0 0 0 5.11 1.41h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2Zm5.76 13.99c-.24.67-1.39 1.23-1.94 1.31-.5.07-1.13.1-1.83-.11-.42-.14-.97-.31-1.67-.61-2.94-1.27-4.85-4.2-5-4.39-.14-.19-1.19-1.58-1.19-3.01 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.57c.18 0 .42-.07.66.5.24.59.82 2.01.89 2.16.07.14.12.32.02.51-.1.2-.14.32-.29.5-.14.17-.31.39-.44.52-.14.14-.29.29-.12.56.16.28.73 1.2 1.56 1.94 1.07.96 1.97 1.26 2.25 1.4.28.14.44.12.61-.07.16-.19.7-.81.89-1.09.19-.28.38-.23.64-.14.27.1 1.69.8 1.98.94.29.14.48.21.55.33.07.12.07.69-.17 1.36Z"
-                  />
-                </svg>
-              </a>
-            </div>
+            <a
+              class="nav-icon"
+              href="mailto:coditiumpms@gmail.com"
+              aria-label="Email Coditium"
+              title="Email"
+            >
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-11Z"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                />
+                <path
+                  d="m6 7 6 5 6-5"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+            <a
+              class="nav-icon whatsapp"
+              href="https://wa.me/923052848987"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp Coditium"
+              title="WhatsApp"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.99.57 3.84 1.56 5.42L2 22l4.93-1.61a9.9 9.9 0 0 0 5.11 1.41h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2Zm5.76 13.99c-.24.67-1.39 1.23-1.94 1.31-.5.07-1.13.1-1.83-.11-.42-.14-.97-.31-1.67-.61-2.94-1.27-4.85-4.2-5-4.39-.14-.19-1.19-1.58-1.19-3.01 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.57c.18 0 .42-.07.66.5.24.59.82 2.01.89 2.16.07.14.12.32.02.51-.1.2-.14.32-.29.5-.14.17-.31.39-.44.52-.14.14-.29.29-.12.56.16.28.73 1.2 1.56 1.94 1.07.96 1.97 1.26 2.25 1.4.28.14.44.12.61-.07.16-.19.7-.81.89-1.09.19-.28.38-.23.64-.14.27.1 1.69.8 1.98.94.29.14.48.21.55.33.07.12.07.69-.17 1.36Z"
+                />
+              </svg>
+            </a>
           </div>
         </nav>
       </div>
@@ -1559,10 +1387,14 @@
         <section class="hero-card">
           <div class="hero-grid">
             <div class="hero-copy">
-              <div class="hero-typewriter" id="hero-text-slider" aria-live="polite">
-                <div class="hero-text-track" id="hero-text-track"></div>
-                <div class="hero-text-dots" id="hero-text-dots" aria-label="Text slide controls"></div>
-              </div>
+              <!-- <div class="eyebrow">Coditium software house:</div> -->
+              <h1>
+                Building Intelligent Software. Empowering Digital Growth.
+                <span class="subheadline">
+                  We craft scalable web, mobile, AI, and enterprise solutions that turn
+                  ideas into exceptional digital experiences.
+                </span>
+              </h1>
 
               <div class="hero-actions">
                 <a class="hero-btn primary" href="#products">
@@ -1571,6 +1403,14 @@
                 <a class="hero-btn secondary" href="#contact-modal" data-open-contact>
                   Talk to Coditium
                 </a>
+              </div>
+
+              <div class="shapes" role="group" aria-label="Model shape">
+                <span>Shape:</span>
+                <button type="button" class="on" data-s="0">Knot</button>
+                <button type="button" data-s="1">Torus</button>
+                <button type="button" data-s="2">Cube</button>
+                <button type="button" data-s="3">Sphere</button>
               </div>
             </div>
           </div>
@@ -1907,7 +1747,7 @@
       <div class="footer-inner">
         <div>
           <a class="footer-brand" href="index.html" aria-label="Coditium">
-            <img src="images/coditumlogo.png" alt="Coditium" width="252" height="84" />
+            <img src="images/logonew.png" alt="Coditium" width="160" height="160" />
           </a>
           <p class="footer-tagline">
             Building intelligent software and empowering digital growth with scalable
@@ -1919,7 +1759,7 @@
           <h3>Contact</h3>
           <ul class="footer-links">
             <li>
-              <a href="mailto:info@coditium.com">
+              <a href="mailto:coditiumpms@gmail.com">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path
                     d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-11Z"
@@ -1934,7 +1774,7 @@
                     stroke-linejoin="round"
                   />
                 </svg>
-                info@coditium.com
+                coditiumpms@gmail.com
               </a>
             </li>
             <li>
@@ -2036,136 +1876,11 @@
     </div>
   </div>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
     (function () {
       const year = document.getElementById("footer-year");
       if (year) year.textContent = String(new Date().getFullYear());
-    })();
-
-    (function () {
-      const root = document.getElementById("hero-text-slider");
-      const track = document.getElementById("hero-text-track");
-      const dotsWrap = document.getElementById("hero-text-dots");
-      if (!root || !track || !dotsWrap) return;
-
-      const HOLD_MS = 4200;
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      let slides = [];
-      let index = 0;
-      let timer = null;
-
-      function escapeHtml(value) {
-        return String(value)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
-      }
-
-      function buildSlides(items) {
-        track.innerHTML = "";
-        dotsWrap.innerHTML = "";
-
-        items.forEach((item, i) => {
-          const slide = document.createElement("div");
-          slide.className = "hero-text-slide" + (i === 0 ? " is-active" : "");
-          slide.setAttribute("aria-hidden", i === 0 ? "false" : "true");
-
-          const titleTag = i === 0 ? "h1" : "p";
-          slide.innerHTML =
-            "<" + titleTag + ' class="hero-type-title">' + escapeHtml(item.title || "") + "</" + titleTag + ">" +
-            '<p class="hero-type-subtitle">' + escapeHtml(item.subtitle || "") + "</p>";
-          track.appendChild(slide);
-
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "hero-text-dot" + (i === 0 ? " is-active" : "");
-          btn.setAttribute("aria-label", "Show slide " + (i + 1));
-          btn.setAttribute("aria-selected", i === 0 ? "true" : "false");
-          btn.addEventListener("click", () => {
-            goTo(i);
-            start();
-          });
-          dotsWrap.appendChild(btn);
-        });
-
-        slides = Array.from(track.querySelectorAll(".hero-text-slide"));
-      }
-
-      function goTo(next) {
-        if (!slides.length) return;
-        index = (next + slides.length) % slides.length;
-        track.style.transform = "translateX(-" + index * 100 + "%)";
-        slides.forEach((slide, i) => {
-          const active = i === index;
-          slide.classList.toggle("is-active", active);
-          slide.setAttribute("aria-hidden", active ? "false" : "true");
-        });
-        Array.from(dotsWrap.children).forEach((dot, i) => {
-          dot.classList.toggle("is-active", i === index);
-          dot.setAttribute("aria-selected", i === index ? "true" : "false");
-        });
-      }
-
-      function start() {
-        stop();
-        if (reduceMotion || slides.length < 2) return;
-        timer = window.setInterval(() => goTo(index + 1), HOLD_MS);
-      }
-
-      function stop() {
-        if (timer) {
-          window.clearInterval(timer);
-          timer = null;
-        }
-      }
-
-      let touchX = null;
-      root.addEventListener(
-        "touchstart",
-        (event) => {
-          touchX = event.changedTouches[0].clientX;
-          stop();
-        },
-        { passive: true }
-      );
-      root.addEventListener(
-        "touchend",
-        (event) => {
-          if (touchX == null) return;
-          const dx = event.changedTouches[0].clientX - touchX;
-          touchX = null;
-          if (Math.abs(dx) > 40) goTo(index + (dx < 0 ? 1 : -1));
-          start();
-        },
-        { passive: true }
-      );
-
-      root.addEventListener("mouseenter", stop);
-      root.addEventListener("mouseleave", start);
-
-      fetch("hero-slides.json", { cache: "no-cache" })
-        .then((response) => {
-          if (!response.ok) throw new Error("Failed to load hero slides");
-          return response.json();
-        })
-        .then((data) => {
-          const items = Array.isArray(data.slides) ? data.slides : [];
-          if (!items.length) throw new Error("No slides found");
-          buildSlides(items);
-          goTo(0);
-          start();
-        })
-        .catch(() => {
-          buildSlides([
-            {
-              title: "The Best Property Management System in Pakistan",
-              subtitle:
-                "Manage residential, commercial, and mixed-use properties with a powerful, secure, and intelligent all-in-one platform."
-            }
-          ]);
-          goTo(0);
-        });
     })();
 
     (function () {
@@ -2249,7 +1964,7 @@
           form.reset();
           window.setTimeout(closeModal, 1400);
         } catch (err) {
-          setStatus("Network error. Please email info@coditium.com or try WhatsApp.", "is-error");
+          setStatus("Network error. Please email coditiumpms@gmail.com or try WhatsApp.", "is-error");
         } finally {
           if (submitBtn) {
             submitBtn.disabled = false;
@@ -2367,91 +2082,218 @@
 
     (function () {
       const canvas = document.getElementById("hero-webgl");
-      const page = canvas && canvas.closest(".page");
-      if (!canvas || !page) return;
-
-      const ctx = canvas.getContext("2d");
-      if (!ctx) {
-        canvas.style.display = "none";
+      if (!canvas || !window.THREE) {
+        if (canvas) canvas.style.display = "none";
         return;
       }
 
-      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const N = 18000;
+      const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setClearColor(0x000000, 0);
 
-      const blobs = [
-        { x: 0.82, y: 0.02, rx: 0.4, ry: 0.34, color: "#ffb84d", a: 0.72, speed: 0.2, phase: 0.2 },
-        { x: 0.72, y: 0.22, rx: 0.38, ry: 0.32, color: "#ff6b4a", a: 0.64, speed: 0.24, phase: 1.1 },
-        { x: 0.88, y: 0.38, rx: 0.36, ry: 0.3, color: "#ff4f9a", a: 0.6, speed: 0.18, phase: 2.0 },
-        { x: 0.68, y: 0.56, rx: 0.4, ry: 0.34, color: "#b35cff", a: 0.56, speed: 0.22, phase: 2.9 },
-        { x: 0.92, y: 0.68, rx: 0.34, ry: 0.3, color: "#5a8fff", a: 0.52, speed: 0.26, phase: 3.8 },
-        { x: 0.6, y: 0.08, rx: 0.32, ry: 0.28, color: "#ff7ad1", a: 0.48, speed: 0.21, phase: 4.7 }
+      const scene = new THREE.Scene();
+      const cam = new THREE.PerspectiveCamera(45, 1, 0.1, 50);
+      cam.position.z = 5;
+
+      const grp = new THREE.Group();
+      scene.add(grp);
+
+      function verts(g) {
+        return g.attributes.position.array;
+      }
+
+      const sources = [
+        verts(new THREE.TorusKnotGeometry(1, 0.34, 360, 50)),
+        verts(new THREE.TorusGeometry(1.15, 0.48, 120, 155)),
+        verts(new THREE.BoxGeometry(2, 2, 2, 58, 58, 58)),
+        verts(new THREE.SphereGeometry(1.35, 140, 130))
       ];
 
-      function resize() {
-        const ratio = Math.min(window.devicePixelRatio || 1, 2);
-        const pageRect = page.getBoundingClientRect();
-        const cssWidth = Math.max(pageRect.width, window.innerWidth);
-        const cssHeight = window.innerHeight;
-        const width = Math.max(1, Math.floor(cssWidth * ratio));
-        const height = Math.max(1, Math.floor(cssHeight * ratio));
-        canvas.width = width;
-        canvas.height = height;
-        canvas.style.width = cssWidth + "px";
-        canvas.style.height = cssHeight + "px";
-        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      }
+      const home = new Float32Array(N * 3);
+      const pos = new Float32Array(N * 3);
+      const vel = new Float32Array(N * 3);
+      const col = new Float32Array(N * 3);
 
-      function drawBlob(w, h, blob, t) {
-        const motion = prefersReducedMotion.matches ? 0 : 1;
-        const loop = 1.45;
-        const rise = motion * ((t * blob.speed * 0.15 + blob.phase * 0.08) % loop);
-        const y = ((blob.y - rise) % loop + loop) % loop - 0.2;
-        const x = blob.x + motion * Math.sin(t * blob.speed + blob.phase) * 0.04;
-        const cx = x * w;
-        const cy = y * h;
-        const rx = blob.rx * w;
-        const ry = blob.ry * h;
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+      geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
 
-        const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(rx, ry));
-        grad.addColorStop(0, blob.color);
-        grad.addColorStop(0.55, blob.color);
-        grad.addColorStop(1, "rgba(255,255,255,0)");
-
-        ctx.save();
-        ctx.globalAlpha = blob.a;
-        ctx.beginPath();
-        ctx.ellipse(cx, cy, rx, ry, -0.5, 0, Math.PI * 2);
-        ctx.fillStyle = grad;
-        ctx.fill();
-        ctx.restore();
-      }
-
-      function draw(time) {
-        const cssWidth = Math.max(page.getBoundingClientRect().width, window.innerWidth);
-        const cssHeight = window.innerHeight;
-        const w = cssWidth;
-        const h = cssHeight;
-        const t = time * 0.001;
-
-        ctx.clearRect(0, 0, w, h);
-
-        for (let i = 0; i < blobs.length; i += 1) {
-          drawBlob(w, h, blobs[i], t);
+      function setShape(k) {
+        const s = sources[k];
+        const len = s.length / 3;
+        for (let i = 0; i < N; i += 1) {
+          const j = Math.floor((i * len) / N) * 3;
+          home[i * 3] = s[j] + (Math.random() - 0.5) * 0.012;
+          home[i * 3 + 1] = s[j + 1] + (Math.random() - 0.5) * 0.012;
+          home[i * 3 + 2] = s[j + 2] + (Math.random() - 0.5) * 0.012;
         }
 
-        const fade = ctx.createLinearGradient(0, 0, w * 0.55, 0);
-        fade.addColorStop(0, "rgba(255,255,255,1)");
-        fade.addColorStop(0.4, "rgba(255,255,255,0.55)");
-        fade.addColorStop(0.72, "rgba(255,255,255,0)");
-        ctx.fillStyle = fade;
-        ctx.fillRect(0, 0, w, h);
-
-        requestAnimationFrame(draw);
+        const c1 = new THREE.Color("#59d2ff");
+        const c2 = new THREE.Color("#b46bff");
+        const c3 = new THREE.Color("#ff5fa8");
+        const c = new THREE.Color();
+        for (let i = 0; i < N; i += 1) {
+          const t = Math.min(1, Math.max(0, (home[i * 3] + home[i * 3 + 1] * 0.6 + 1.8) / 3.6));
+          if (t < 0.5) c.copy(c1).lerp(c2, t * 2);
+          else c.copy(c2).lerp(c3, (t - 0.5) * 2);
+          col[i * 3] = c.r;
+          col[i * 3 + 1] = c.g;
+          col[i * 3 + 2] = c.b;
+        }
+        geo.attributes.color.needsUpdate = true;
       }
 
-      resize();
+      for (let i = 0; i < N; i += 1) {
+        const r = 3 + Math.random() * 3;
+        const a = Math.random() * 6.283;
+        const b = Math.acos(2 * Math.random() - 1);
+        pos[i * 3] = r * Math.sin(b) * Math.cos(a);
+        pos[i * 3 + 1] = r * Math.sin(b) * Math.sin(a);
+        pos[i * 3 + 2] = r * Math.cos(b);
+      }
+
+      const mat = new THREE.PointsMaterial({
+        size: 0.012,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.9,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        sizeAttenuation: true
+      });
+      const pts = new THREE.Points(geo, mat);
+      grp.add(pts);
+      setShape(0);
+
+      document.querySelectorAll(".shapes button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.querySelectorAll(".shapes button").forEach(function (x) {
+            x.classList.remove("on");
+          });
+          b.classList.add("on");
+          setShape(+b.dataset.s);
+        });
+      });
+
+      const ndc = new THREE.Vector2();
+      let active = false;
+      const ray = new THREE.Raycaster();
+      const inv = new THREE.Matrix4();
+      const O = new THREE.Vector3();
+      const D = new THREE.Vector3();
+      let lastMove = 0;
+
+      function mv(e) {
+        const r = canvas.getBoundingClientRect();
+        ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+        active = true;
+        lastMove = performance.now();
+      }
+
+      window.addEventListener("pointermove", mv);
+      window.addEventListener("pointerdown", mv);
+      window.addEventListener("pointerleave", function () {
+        active = false;
+      });
+      document.addEventListener("pointerup", function (e) {
+        if (e.pointerType === "touch") active = false;
+      });
+
+      function resize() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        renderer.setSize(w, h, false);
+        canvas.style.width = w + "px";
+        canvas.style.height = h + "px";
+        cam.aspect = w / h;
+        const wide = w / h > 1.15;
+        grp.position.set(wide ? 1.55 : 0, wide ? 0.05 : 0.25, 0);
+        grp.scale.setScalar(wide ? 0.9 : 0.55);
+        cam.updateProjectionMatrix();
+      }
+
       window.addEventListener("resize", resize);
-      requestAnimationFrame(draw);
+      resize();
+
+      const R = 0.5;
+      const R2 = R * R;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function tick() {
+        requestAnimationFrame(tick);
+        grp.rotation.y += reduce ? 0 : 0.0035;
+        grp.rotation.x = Math.sin(performance.now() * 0.0004) * 0.12;
+        grp.updateMatrixWorld(true);
+
+        const on = active && performance.now() - lastMove < 4000;
+        let ox = 0;
+        let oy = 0;
+        let oz = 0;
+        let dx = 0;
+        let dy = 0;
+        let dz = 1;
+
+        if (on) {
+          ray.setFromCamera(ndc, cam);
+          inv.copy(grp.matrixWorld).invert();
+          O.copy(ray.ray.origin).applyMatrix4(inv);
+          D.copy(ray.ray.direction).transformDirection(inv);
+          ox = O.x;
+          oy = O.y;
+          oz = O.z;
+          dx = D.x;
+          dy = D.y;
+          dz = D.z;
+        }
+
+        for (let i = 0; i < N; i += 1) {
+          const k = i * 3;
+          let px = pos[k];
+          let py = pos[k + 1];
+          let pz = pos[k + 2];
+          let vx = vel[k];
+          let vy = vel[k + 1];
+          let vz = vel[k + 2];
+
+          if (on) {
+            const rx = px - ox;
+            const ry = py - oy;
+            const rz = pz - oz;
+            const t = rx * dx + ry * dy + rz * dz;
+            const qx = rx - dx * t;
+            const qy = ry - dy * t;
+            const qz = rz - dz * t;
+            const d2 = qx * qx + qy * qy + qz * qz;
+            if (d2 < R2) {
+              const dist = Math.sqrt(d2) + 1e-4;
+              let f = 1 - dist / R;
+              f = f * f * 0.085;
+              vx += (qx / dist) * f + (Math.random() - 0.5) * f * 0.9;
+              vy += (qy / dist) * f + (Math.random() - 0.5) * f * 0.9;
+              vz += (qz / dist) * f + (Math.random() - 0.5) * f * 0.9 + dz * f * (Math.random() - 0.3);
+            }
+          }
+
+          vx += (home[k] - px) * 0.011;
+          vy += (home[k + 1] - py) * 0.011;
+          vz += (home[k + 2] - pz) * 0.011;
+          vx *= 0.93;
+          vy *= 0.93;
+          vz *= 0.93;
+          pos[k] = px + vx;
+          pos[k + 1] = py + vy;
+          pos[k + 2] = pz + vz;
+          vel[k] = vx;
+          vel[k + 1] = vy;
+          vel[k + 2] = vz;
+        }
+
+        geo.attributes.position.needsUpdate = true;
+        renderer.render(scene, cam);
+      }
+
+      tick();
     })();
   </script>
 </body>

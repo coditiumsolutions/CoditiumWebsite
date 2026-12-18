@@ -1,11 +1,4 @@
-# Secrets and keys
-ssh-keys/
-*.pem
-id_rsa
-id_ed25519
-!*.pub
-
-# Local / backup
-indexbackup.html
 .DS_Store
-Thumbs.db
+.hostinger/
+indexbackup.html
+*.log

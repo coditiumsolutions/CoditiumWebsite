@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Facet – 3D modeling studio</title>
+<meta name="claude:search" content="Single-page website for Facet, a 3D modeling studio. The hero shows a 3D shape made of about eighteen thousand glowing particles that scatter away from the cursor and reassemble. Pages cover services, workflow, selected work and a contact form. Dark theme with ice-blue to magenta particles; similar to a creative studio portfolio.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#070910;--panel:#0e1220;--line:#222a42;--text:#e8ecf7;--mute:#98a2c0;--a:#59d2ff;--b:#b46bff;--c:#ff5fa8;color-scheme:dark;
+--serif:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);min-height:100vh}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:calc(14px + env(safe-area-inset-top,0px)) clamp(16px,4vw,48px) 14px;background:linear-gradient(var(--bg),rgba(7,9,16,0))}
+.logo{font:600 22px var(--serif);text-decoration:none;letter-spacing:.01em}
+nav{display:flex;gap:clamp(10px,2.4vw,30px);overflow-x:auto}
+nav a{text-decoration:none;color:var(--mute);font-size:15px;padding:6px 2px;border-bottom:1px solid transparent;white-space:nowrap}
+nav a:hover{color:var(--text)}
+nav a.on{color:var(--text);border-color:var(--a)}
+main{position:relative;z-index:2}
+.view{min-height:100vh;padding:120px clamp(18px,5vw,64px) 80px;max-width:1180px;margin:0 auto}
+.view[hidden]{display:none}
+#home{max-width:none;display:flex;flex-direction:column;justify-content:center;padding-bottom:40px;pointer-events:none}
+#home *{pointer-events:auto}
+.hero-t{max-width:560px}
+h1{font:500 clamp(40px,7vw,84px)/1.02 var(--serif);margin:0 0 20px;letter-spacing:-.02em}
+h2{font:500 clamp(30px,4.4vw,52px)/1.1 var(--serif);margin:0 0 14px;letter-spacing:-.015em}
+h3{font:600 20px var(--serif);margin:0 0 6px}
+.lead{color:var(--mute);font-size:18px;max-width:52ch;margin:0 0 28px}
+.btn{display:inline-block;border:0;cursor:pointer;font:600 15px var(--sans);padding:13px 22px;border-radius:999px;background:linear-gradient(100deg,var(--a),var(--b));color:#07090f;text-decoration:none}
+.btn.ghost{background:none;color:var(--text);border:1px solid var(--line);margin-left:8px}
+.btn:hover{filter:brightness(1.12)}
+.shapes{display:flex;gap:8px;flex-wrap:wrap;margin-top:34px;align-items:center;color:var(--mute);font-size:14px}
+.shapes button{font:inherit;color:var(--text);background:rgba(14,18,32,.7);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+.shapes button.on{border-color:var(--a);color:var(--a)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:36px}
+.card{background:rgba(14,18,32,.86);border:1px solid var(--line);border-radius:10px;padding:24px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.card ul{margin:12px 0 0;padding-left:18px;color:var(--mute);font-size:14px}
+.steps{list-style:none;margin:36px 0 0;padding:0;border-left:1px solid var(--line)}
+.steps li{position:relative;padding:0 0 30px 28px}
+.steps li::before{content:"";position:absolute;left:-5px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--a)}
+.steps li:nth-child(2)::before{background:#7f9dff}.steps li:nth-child(3)::before{background:var(--b)}.steps li:nth-child(4)::before{background:#d268d8}.steps li:nth-child(5)::before{background:var(--c)}.steps li:nth-child(6)::before{background:#ff8a7a}
+.steps p{margin:0;color:var(--mute);max-width:60ch}
+.thumb{height:190px;border-radius:6px;margin-bottom:16px;position:relative;overflow:hidden;background:#05070d}
+.thumb i{position:absolute;display:block}
+.t1 i:nth-child(1){left:50%;top:50%;width:110px;height:110px;margin:-55px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0,var(--a) 22%,#1a2a6c 70%)}
+.t1 i:nth-child(2){left:20%;right:20%;bottom:26px;height:14px;border-radius:50%;background:rgba(89,210,255,.25);filter:blur(6px)}
+.t2 i:nth-child(1){left:50%;top:44px;width:100px;height:100px;margin-left:-50px;transform:rotate(45deg);background:linear-gradient(135deg,var(--b),#2b1250);border:1px solid rgba(255,255,255,.35)}
+.t2 i:nth-child(2){left:50%;top:70px;width:100px;height:100px;margin-left:-50px;transform:rotate(45deg) translate(30px,30px);background:linear-gradient(135deg,var(--c),#3d0f2c);opacity:.8}
+.t3 i:nth-child(1){left:14%;bottom:0;width:22%;height:70%;background:linear-gradient(#2c3a66,#121830)}
+.t3 i:nth-child(2){left:40%;bottom:0;width:22%;height:92%;background:linear-gradient(#4a61a8,#16204a)}
+.t3 i:nth-child(3){left:66%;bottom:0;width:20%;height:55%;background:linear-gradient(#59d2ff,#1a3a66)}
+.card .meta{margin-top:10px;font-size:13px;color:var(--mute)}
+label{display:block;font-size:14px;color:var(--mute);margin:16px 0 6px}
+input,textarea,select{width:100%;font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px}
+textarea{min-height:130px;resize:vertical}
+.fm{max-width:560px;margin-top:30px}
+#ok{margin-top:16px;color:var(--a)}
+footer{position:relative;z-index:2;text-align:center;color:var(--mute);font-size:13px;padding:24px 16px 32px}
+@media (max-width:720px){#home{justify-content:flex-start;padding-top:110px}.btn.ghost{margin:10px 0 0}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header>
+  <a class="logo" href="#home">Facet</a>
+  <nav aria-label="Main">
+    <a href="#home" data-r="home">Home</a><a href="#services" data-r="services">Services</a><a href="#workflow" data-r="workflow">Workflow</a><a href="#work" data-r="work">Work</a><a href="#contact" data-r="contact">Contact</a>
+  </nav>
+</header>
+<main>
+<section class="view" id="home">
+  <div class="hero-t">
+    <h1>Models built polygon by polygon.</h1>
+    <p class="lead">Facet is a 3D modeling studio for products, characters and architecture. Move your cursor over the model and watch it come apart.</p>
+    <a class="btn" href="#contact">Start a project</a><a class="btn ghost" href="#work">See our work</a>
+    <div class="shapes" role="group" aria-label="Model shape"><span>Shape:</span>
+      <button class="on" data-s="0">Knot</button><button data-s="1">Torus</button><button data-s="2">Cube</button><button data-s="3">Sphere</button>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="services" hidden>
+  <h2>What we model</h2>
+  <p class="lead">Clean, production-ready meshes delivered in the format your pipeline needs: FBX, GLB, OBJ or USD.</p>
+  <div class="grid">
+    <div class="card"><h3>Hard-surface</h3><p>Vehicles, devices and machinery with crisp bevels and tidy topology.</p><ul><li>Subdivision-ready meshes</li><li>CAD cleanup and conversion</li></ul></div>
+    <div class="card"><h3>Characters and creatures</h3><p>Sculpted from a sketch, retopologized for animation.</p><ul><li>Facial blendshapes</li><li>Rig-ready edge loops</li></ul></div>
+    <div class="card"><h3>Product visualization</h3><p>Studio renders and web-ready 3D viewers for your catalog.</p><ul><li>PBR materials</li><li>Turntables and AR files</li></ul></div>
+    <div class="card"><h3>Architecture</h3><p>Interiors, exteriors and unit-by-unit building models.</p><ul><li>Floor-plan to 3D</li><li>Real-time walkthroughs</li></ul></div>
+    <div class="card"><h3>Game assets</h3><p>Optimized props and environments with baked normal maps.</p><ul><li>LODs and collision meshes</li><li>Unity and Unreal ready</li></ul></div>
+    <div class="card"><h3>Texturing and UVs</h3><p>Hand-painted or procedural surfaces with clean UV layouts.</p><ul><li>Substance Painter</li><li>Texel density checks</li></ul></div>
+  </div>
+</section>
+
+<section class="view" id="workflow" hidden>
+  <h2>How a model gets made</h2>
+  <p class="lead">Every project follows the same six stages, and you approve each one before we move on.</p>
+  <ol class="steps">
+    <li><h3>Blockout</h3><p>Rough volumes in 3D to lock proportions and scale against your references.</p></li>
+    <li><h3>Sculpt</h3><p>High-resolution detail: form, wear, surface noise and fine features.</p></li>
+    <li><h3>Retopology</h3><p>A light, animation-friendly mesh that keeps the sculpt’s silhouette.</p></li>
+    <li><h3>UV unwrap</h3><p>Seams placed where nobody looks, with even texel density.</p></li>
+    <li><h3>Texture</h3><p>Base color, roughness, metalness and normal maps baked from the sculpt.</p></li>
+    <li><h3>Render and delivery</h3><p>Final stills or turntables, plus source files and exports in your formats.</p></li>
+  </ol>
+</section>
+
+<section class="view" id="work" hidden>
+  <h2>Selected work</h2>
+  <p class="lead">A few recent projects, from a single product shot to a full building model.</p>
+  <div class="grid">
+    <div class="card"><div class="thumb t1"><i></i><i></i></div><h3>Orb speaker</h3><p>Product visualization with glossy and matte material variants.</p><div class="meta">Blender, 1.2M polygons sculpted, 18k final</div></div>
+    <div class="card"><div class="thumb t2"><i></i><i></i></div><h3>Crystal set</h3><p>Stylized mobile game gems with baked glow textures.</p><div class="meta">Maya, 40 assets, 3 LOD levels each</div></div>
+    <div class="card"><div class="thumb t3"><i></i><i></i><i></i></div><h3>Harbor Tower</h3><p>Interactive building model where buyers browse units and enquire.</p><div class="meta">Three.js viewer, 64 units, GLB export</div></div>
+  </div>
+</section>
+
+<section class="view" id="contact" hidden>
+  <h2>Tell us what you need modeled</h2>
+  <p class="lead">Share a sketch, photos or a rough brief. We reply with a quote within two working days.</p>
+  <div class="fm">
+    <label for="n">Your name</label><input id="n" autocomplete="name">
+    <label for="e">Email</label><input id="e" type="email" autocomplete="email">
+    <label for="t">Project type</label>
+    <select id="t"><option>Product</option><option>Character</option><option>Architecture</option><option>Game assets</option><option>Something else</option></select>
+    <label for="m">Project details</label><textarea id="m"></textarea>
+    <p><button class="btn" id="send" type="button">Send request</button></p>
+    <div id="ok" role="status"></div>
+  </div>
+</section>
+</main>
+<footer>© 2026 Facet 3D Studio</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var ROUTES=['home','services','workflow','work','contact'],running=true;
+function route(){
+  var h=(location.hash||'#home').slice(1);if(ROUTES.indexOf(h)<0)h='home';
+  document.querySelectorAll('.view').forEach(function(v){v.hidden=v.id!==h});
+  document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('on',a.dataset.r===h)});
+  running=h==='home';cv.style.display=running?'block':'none';window.scrollTo(0,0);
+}
+var cv=document.getElementById('gl');
+window.addEventListener('hashchange',route);
+
+document.getElementById('send').onclick=function(){
+  var n=document.getElementById('n').value.trim(),e=document.getElementById('e').value.trim(),o=document.getElementById('ok');
+  if(!n||e.indexOf('@')<1){o.style.color='#ff8a9a';o.textContent='Add your name and a valid email so we can reply.';return}
+  o.style.color='';o.textContent='Thanks, '+n+'. Your request is in and we will email you within two working days.';
+};
+
+if(!window.THREE){route();return}
+var N=18000,renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,.1,50);cam.position.z=5;
+var grp=new THREE.Group();scene.add(grp);
+
+function verts(g){return g.attributes.position.array}
+var sources=[
+  verts(new THREE.TorusKnotGeometry(1,.34,360,50)),
+  verts(new THREE.TorusGeometry(1.15,.48,120,155)),
+  verts(new THREE.BoxGeometry(2,2,2,58,58,58)),
+  verts(new THREE.SphereGeometry(1.35,140,130))
+];
+var home=new Float32Array(N*3),pos=new Float32Array(N*3),vel=new Float32Array(N*3),col=new Float32Array(N*3);
+function setShape(k){
+  var s=sources[k],len=s.length/3;
+  for(var i=0;i<N;i++){
+    var j=Math.floor(i*len/N)*3;
+    home[i*3]=s[j]+(Math.random()-.5)*.012;home[i*3+1]=s[j+1]+(Math.random()-.5)*.012;home[i*3+2]=s[j+2]+(Math.random()-.5)*.012;
+  }
+  var c1=new THREE.Color('#59d2ff'),c2=new THREE.Color('#b46bff'),c3=new THREE.Color('#ff5fa8'),t,c=new THREE.Color();
+  for(i=0;i<N;i++){
+    t=Math.min(1,Math.max(0,(home[i*3]+home[i*3+1]*.6+1.8)/3.6));
+    if(t<.5)c.copy(c1).lerp(c2,t*2);else c.copy(c2).lerp(c3,(t-.5)*2);
+    col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b;
+  }
+  geo.attributes.color.needsUpdate=true;
+}
+for(var i=0;i<N;i++){var r=3+Math.random()*3,a=Math.random()*6.283,b=Math.acos(2*Math.random()-1);
+  pos[i*3]=r*Math.sin(b)*Math.cos(a);pos[i*3+1]=r*Math.sin(b)*Math.sin(a);pos[i*3+2]=r*Math.cos(b)}
+var geo=new THREE.BufferGeometry();
+geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+var mat=new THREE.PointsMaterial({size:.014,vertexColors:true,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false,sizeAttenuation:true});
+var pts=new THREE.Points(geo,mat);grp.add(pts);
+setShape(0);
+
+document.querySelectorAll('.shapes button').forEach(function(b){
+  b.onclick=function(){document.querySelectorAll('.shapes button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');setShape(+b.dataset.s)};
+});
+
+var ndc=new THREE.Vector2(),active=false,ray=new THREE.Raycaster(),inv=new THREE.Matrix4(),O=new THREE.Vector3(),D=new THREE.Vector3(),lastMove=0;
+function mv(e){var r=cv.getBoundingClientRect();ndc.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);active=true;lastMove=performance.now()}
+window.addEventListener('pointermove',mv);window.addEventListener('pointerdown',mv);
+window.addEventListener('pointerleave',function(){active=false});
+document.addEventListener('pointerup',function(e){if(e.pointerType==='touch')active=false});
+
+function resize(){
+  var w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
+  var wide=w/h>1.15;grp.position.set(wide?1.35:0,wide?0:-.75,0);grp.scale.setScalar(wide?1:.82);
+  cam.updateProjectionMatrix();
+}
+addEventListener('resize',resize);resize();
+
+var R=.5,R2=R*R,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tick(){
+  requestAnimationFrame(tick);
+  if(!running)return;
+  grp.rotation.y+=reduce?0:.0035;grp.rotation.x=Math.sin(performance.now()*.0004)*.12;
+  grp.updateMatrixWorld(true);
+  var on=active&&performance.now()-lastMove<4000;
+  var ox=0,oy=0,oz=0,dx=0,dy=0,dz=1;
+  if(on){
+    ray.setFromCamera(ndc,cam);inv.copy(grp.matrixWorld).invert();
+    O.copy(ray.ray.origin).applyMatrix4(inv);D.copy(ray.ray.direction).transformDirection(inv);
+    ox=O.x;oy=O.y;oz=O.z;dx=D.x;dy=D.y;dz=D.z;
+  }
+  for(var i=0;i<N;i++){
+    var k=i*3,px=pos[k],py=pos[k+1],pz=pos[k+2],vx=vel[k],vy=vel[k+1],vz=vel[k+2];
+    if(on){
+      var rx=px-ox,ry=py-oy,rz=pz-oz,t=rx*dx+ry*dy+rz*dz,qx=rx-dx*t,qy=ry-dy*t,qz=rz-dz*t,d2=qx*qx+qy*qy+qz*qz;
+      if(d2<R2){
+        var dist=Math.sqrt(d2)+1e-4,f=1-dist/R;f=f*f*.085;
+        vx+=qx/dist*f+(Math.random()-.5)*f*.9;vy+=qy/dist*f+(Math.random()-.5)*f*.9;vz+=qz/dist*f+(Math.random()-.5)*f*.9+dz*f*(Math.random()-.3);
+      }
+    }
+    vx+=(home[k]-px)*.011;vy+=(home[k+1]-py)*.011;vz+=(home[k+2]-pz)*.011;
+    vx*=.93;vy*=.93;vz*=.93;
+    pos[k]=px+vx;pos[k+1]=py+vy;pos[k+2]=pz+vz;vel[k]=vx;vel[k+1]=vy;vel[k+2]=vz;
+  }
+  geo.attributes.position.needsUpdate=true;
+  renderer.render(scene,cam);
+}
+route();tick();
+})();
+</script>
+</body>
+</html>

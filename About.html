@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="icon" href="images/coditumlogo.png" type="image/png" />
+  <link rel="icon" href="images/logo.png" type="image/png" />
   <style>
     :root {
       --page-bg: #f6f9fc;
@@ -27,7 +27,7 @@
       --headline-soft: #55708d;
       --shadow: 0 32px 70px rgba(10, 37, 64, 0.08);
       --container: 1240px;
-      --header-h: 96px;
+      --header-h: 68px;
     }
 
     * {
@@ -106,8 +106,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 28px;
-      padding: 2px 0 4px;
-      min-height: 0;
+      padding: 14px 0;
+      min-height: var(--header-h);
     }
 
     .nav-left,
@@ -120,7 +120,6 @@
 
     .nav-links {
       gap: 16px;
-      flex-wrap: wrap;
     }
 
     .nav-toggle {
@@ -182,15 +181,12 @@
       align-items: center;
       line-height: 0;
       flex-shrink: 0;
-      background: transparent;
     }
 
     .brand img {
       display: block;
-      height: 84px;
+      height: 52px;
       width: auto;
-      background: transparent;
-      mix-blend-mode: normal;
     }
 
     .nav-links a,
@@ -199,8 +195,6 @@
       font-weight: 600;
       color: #223b53;
       white-space: nowrap;
-      line-height: 1.2;
-      padding: 0;
     }
 
     .nav-links a::after {
@@ -653,15 +647,14 @@
       display: inline-block;
       margin: 0 0 14px;
       line-height: 0;
-      background: transparent;
     }
 
     .footer-brand img {
       display: block;
-      height: 84px;
+      height: 72px;
       width: auto;
-      background: #ffffff;
       border-radius: 12px;
+      background: #ffffff;
       padding: 8px;
       box-sizing: content-box;
     }
@@ -966,17 +959,6 @@
     }
 
     @media (max-width: 860px) {
-      .nav-wrap,
-      .nav-left,
-      .nav-right {
-        align-items: center;
-      }
-
-      .nav-right,
-      .nav-links {
-        padding-top: 0;
-      }
-
       .nav-links,
       .guide-link {
         display: none;
@@ -1051,8 +1033,8 @@
       }
 
       .nav-wrap {
-        padding-top: 2px;
-        padding-bottom: 4px;
+        padding-top: 10px;
+        padding-bottom: 10px;
         gap: 12px;
       }
 
@@ -1062,7 +1044,7 @@
       }
 
       .brand img {
-        height: 62px;
+        height: 44px;
       }
 
       .nav-btn {
@@ -1189,7 +1171,7 @@
       }
 
       .brand img {
-        height: 54px;
+        height: 40px;
       }
 
       .nav-actions {
@@ -1284,7 +1266,7 @@
       <div class="nav-wrap">
         <div class="nav-left">
           <a class="brand" href="index.html" aria-label="Coditium">
-            <img src="images/coditumlogo.png" alt="Coditium" width="252" height="84" />
+            <img src="images/logo.png" alt="Coditium" width="160" height="160" />
           </a>
           <nav class="nav-links" aria-label="Primary">
             <a href="index.html">Home</a>
@@ -1569,7 +1551,7 @@
       <div class="footer-inner">
         <div>
           <a class="footer-brand" href="index.html" aria-label="Coditium">  
-            <img src="images/coditumlogo.png" alt="Coditium" width="252" height="84" />
+            <img src="images/logo.png" alt="Coditium" width="160" height="160" />
           </a>
           <p class="footer-tagline">
             Building intelligent software and empowering digital growth with scalable
