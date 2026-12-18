@@ -1407,7 +1407,7 @@
 
               <div class="shapes" role="group" aria-label="Model shape">
                 <span>Shape:</span>
-                <button type="button" class="on" data-s="0">Knot</button>
+                <button type="button" data-s="0">Knot</button>
                 <button type="button" data-s="1">Torus</button>
                 <button type="button" data-s="2">Cube</button>
                 <button type="button" data-s="3">Sphere</button>
@@ -2164,17 +2164,19 @@
       });
       const pts = new THREE.Points(geo, mat);
       grp.add(pts);
-      setShape(0);
-
-      document.querySelectorAll(".shapes button").forEach(function (b) {
+      const shapeButtons = document.querySelectorAll(".shapes button");
+      const initialShape = Math.floor(Math.random() * 4);
+      shapeButtons.forEach(function (b) {
+        b.classList.toggle("on", +b.dataset.s === initialShape);
         b.addEventListener("click", function () {
-          document.querySelectorAll(".shapes button").forEach(function (x) {
+          shapeButtons.forEach(function (x) {
             x.classList.remove("on");
           });
           b.classList.add("on");
           setShape(+b.dataset.s);
         });
       });
+      setShape(initialShape);
 
       const ndc = new THREE.Vector2();
       let active = false;
