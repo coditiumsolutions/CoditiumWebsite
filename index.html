@@ -138,19 +138,19 @@
       animation-delay: 6s;
     }
 
-    /* ~1.8s flight, then idle until next cycle */
+    /* ~2.25s flight (20% slower), then idle until next cycle */
     @keyframes meteor-fly {
       0% {
         opacity: 0;
         transform: translate3d(0, 0, 0) rotate(-38deg);
       }
-      2% {
+      2.5% {
         opacity: 1;
       }
-      16% {
+      20% {
         opacity: 0.85;
       }
-      20% {
+      25% {
         opacity: 0;
         transform: translate3d(85vw, -78vh, 0) rotate(-38deg);
       }
