@@ -113,6 +113,7 @@
       clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 60%);
     }
 
+    /* one streak every ~3s: shared 9s cycle, staggered by 3s */
     .meteor:nth-child(1) {
       left: -10%;
       top: 82%;
@@ -124,40 +125,32 @@
     .meteor:nth-child(2) {
       left: 4%;
       top: 96%;
-      width: 140px;
-      animation-duration: 11s;
-      animation-delay: 2.5s;
+      width: 150px;
+      animation-duration: 9s;
+      animation-delay: 3s;
     }
 
     .meteor:nth-child(3) {
       left: -16%;
-      top: 68%;
+      top: 70%;
       width: 170px;
-      animation-duration: 10s;
-      animation-delay: 5s;
+      animation-duration: 9s;
+      animation-delay: 6s;
     }
 
-    .meteor:nth-child(4) {
-      left: 12%;
-      top: 110%;
-      width: 120px;
-      animation-duration: 12s;
-      animation-delay: 7.5s;
-    }
-
-    /* flight early in each cycle — first meteor visible immediately */
+    /* ~1.8s flight, then idle until next cycle */
     @keyframes meteor-fly {
       0% {
         opacity: 0;
         transform: translate3d(0, 0, 0) rotate(-38deg);
       }
-      3% {
+      2% {
         opacity: 1;
       }
-      28% {
-        opacity: 0.9;
+      16% {
+        opacity: 0.85;
       }
-      36% {
+      20% {
         opacity: 0;
         transform: translate3d(85vw, -78vh, 0) rotate(-38deg);
       }
@@ -1550,7 +1543,6 @@
   <div class="page">
     <canvas id="hero-webgl" aria-hidden="true"></canvas>
     <div class="hero-meteors" aria-hidden="true">
-      <span class="meteor"></span>
       <span class="meteor"></span>
       <span class="meteor"></span>
       <span class="meteor"></span>
