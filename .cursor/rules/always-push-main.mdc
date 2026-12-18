@@ -1,0 +1,15 @@
+---
+description: Always commit and push CoditiumWebsite changes to GitHub main
+alwaysApply: true
+---
+
+# Always push to main
+
+After making code or content changes in this project:
+
+1. Commit when the change set is ready (follow the repo’s commit message style).
+2. Always push to **both** remotes’ `main` when push access exists:
+   - `upstream` → `coditiumsolutions/CoditiumWebsite` (primary; triggers Hostinger deploy CI)
+   - `origin` → `pakabbas/CoditiumWebsite` (fork mirror)
+3. Do not leave finished local changes unpushed unless the user explicitly says not to push.
+4. After pushing, briefly note that CI deploy was triggered when relevant.

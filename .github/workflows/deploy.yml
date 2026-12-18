@@ -85,6 +85,7 @@ jobs:
               -e "ssh ${SSH_OPTS}" \
               --exclude '.git/' \
               --exclude '.github/' \
+              --exclude '.cursor/' \
               --exclude '.hostinger/' \
               --exclude '.DS_Store' \
               --exclude 'indexbackup.html' \
