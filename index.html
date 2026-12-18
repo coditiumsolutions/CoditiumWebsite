@@ -84,26 +84,27 @@
       width: 100%;
       height: 100vh;
       min-height: 100vh;
-      z-index: 1;
+      z-index: 2;
       pointer-events: none;
       overflow: hidden;
     }
 
     .meteor {
       position: absolute;
-      width: 140px;
-      height: 1.5px;
+      width: 180px;
+      height: 2px;
       border-radius: 999px;
       background: linear-gradient(
         90deg,
         transparent 0%,
-        rgba(89, 210, 255, 0.15) 35%,
-        rgba(180, 107, 255, 0.55) 70%,
-        rgba(255, 255, 255, 0.95) 100%
+        rgba(89, 210, 255, 0.05) 20%,
+        rgba(89, 210, 255, 0.55) 55%,
+        rgba(255, 255, 255, 1) 100%
       );
       box-shadow:
-        0 0 6px rgba(89, 210, 255, 0.45),
-        0 0 14px rgba(180, 107, 255, 0.25);
+        0 0 8px 1px rgba(89, 210, 255, 0.75),
+        0 0 18px 2px rgba(180, 107, 255, 0.45),
+        0 0 28px 4px rgba(255, 95, 168, 0.2);
       opacity: 0;
       will-change: transform, opacity;
       animation-name: meteor-fly;
@@ -111,61 +112,104 @@
       animation-iteration-count: infinite;
     }
 
+    .meteor::after {
+      content: "";
+      position: absolute;
+      right: -2px;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      transform: translateY(-50%);
+      background: #fff;
+      box-shadow:
+        0 0 8px 2px rgba(255, 255, 255, 0.95),
+        0 0 16px 4px rgba(89, 210, 255, 0.7);
+    }
+
     .meteor:nth-child(1) {
-      left: -8%;
-      top: 78%;
-      width: 160px;
-      animation-duration: 18s;
-      animation-delay: 0.8s;
+      left: -10%;
+      top: 82%;
+      width: 200px;
+      animation-duration: 4.5s;
+      animation-delay: 0s;
     }
 
     .meteor:nth-child(2) {
-      left: 6%;
-      top: 94%;
-      width: 110px;
-      animation-duration: 22s;
-      animation-delay: 4.5s;
+      left: 4%;
+      top: 96%;
+      width: 140px;
+      animation-duration: 5.5s;
+      animation-delay: 0.6s;
     }
 
     .meteor:nth-child(3) {
-      left: -14%;
-      top: 64%;
-      width: 130px;
-      animation-duration: 20s;
-      animation-delay: 9s;
+      left: -16%;
+      top: 68%;
+      width: 170px;
+      animation-duration: 5s;
+      animation-delay: 1.2s;
     }
 
     .meteor:nth-child(4) {
-      left: 16%;
-      top: 108%;
-      width: 95px;
-      animation-duration: 24s;
-      animation-delay: 14s;
+      left: 12%;
+      top: 110%;
+      width: 120px;
+      animation-duration: 6s;
+      animation-delay: 1.8s;
     }
 
     .meteor:nth-child(5) {
-      left: -3%;
-      top: 86%;
-      width: 150px;
-      animation-duration: 21s;
-      animation-delay: 18.5s;
+      left: -4%;
+      top: 88%;
+      width: 160px;
+      animation-duration: 5.2s;
+      animation-delay: 2.4s;
     }
 
+    .meteor:nth-child(6) {
+      left: 8%;
+      top: 74%;
+      width: 130px;
+      animation-duration: 5.8s;
+      animation-delay: 3s;
+    }
+
+    .meteor:nth-child(7) {
+      left: -12%;
+      top: 100%;
+      width: 185px;
+      animation-duration: 4.8s;
+      animation-delay: 3.5s;
+    }
+
+    .meteor:nth-child(8) {
+      left: 2%;
+      top: 60%;
+      width: 150px;
+      animation-duration: 5.4s;
+      animation-delay: 4s;
+    }
+
+    /* flight early in each cycle — first meteor visible immediately */
     @keyframes meteor-fly {
-      0%,
-      86% {
+      0% {
         opacity: 0;
         transform: translate3d(0, 0, 0) rotate(-38deg);
       }
-      88% {
+      3% {
         opacity: 1;
       }
-      96% {
-        opacity: 0.75;
+      28% {
+        opacity: 0.9;
+      }
+      36% {
+        opacity: 0;
+        transform: translate3d(85vw, -78vh, 0) rotate(-38deg);
       }
       100% {
         opacity: 0;
-        transform: translate3d(78vw, -72vh, 0) rotate(-38deg);
+        transform: translate3d(85vw, -78vh, 0) rotate(-38deg);
       }
     }
 
@@ -1552,6 +1596,9 @@
   <div class="page">
     <canvas id="hero-webgl" aria-hidden="true"></canvas>
     <div class="hero-meteors" aria-hidden="true">
+      <span class="meteor"></span>
+      <span class="meteor"></span>
+      <span class="meteor"></span>
       <span class="meteor"></span>
       <span class="meteor"></span>
       <span class="meteor"></span>
