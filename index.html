@@ -676,10 +676,33 @@
       color: var(--muted);
       padding: 56px 0 28px;
       border-top: 1px solid var(--line);
+      overflow: hidden;
       scroll-margin-top: calc(var(--header-h) + 12px);
     }
 
+    .site-footer::after {
+      content: "";
+      position: absolute;
+      top: -4%;
+      right: -4%;
+      bottom: -8%;
+      width: min(560px, 62vw);
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 120% 90% at 100% 100%, rgba(89, 210, 255, 0.22) 0%, rgba(89, 210, 255, 0) 55%),
+        radial-gradient(ellipse 100% 75% at 92% 88%, rgba(180, 107, 255, 0.2) 0%, rgba(180, 107, 255, 0) 52%),
+        radial-gradient(ellipse 90% 70% at 98% 72%, rgba(255, 95, 168, 0.18) 0%, rgba(255, 95, 168, 0) 50%),
+        radial-gradient(ellipse 85% 65% at 88% 58%, rgba(180, 107, 255, 0.14) 0%, rgba(180, 107, 255, 0) 48%),
+        radial-gradient(ellipse 80% 55% at 100% 35%, rgba(89, 210, 255, 0.12) 0%, rgba(89, 210, 255, 0) 46%),
+        radial-gradient(ellipse 70% 45% at 95% 12%, rgba(255, 95, 168, 0.1) 0%, rgba(255, 95, 168, 0) 42%);
+      clip-path: polygon(100% 0%, 100% 100%, 0% 100%, 58% 0%);
+      -webkit-clip-path: polygon(100% 0%, 100% 100%, 0% 100%, 58% 0%);
+    }
+
     .footer-inner {
+      position: relative;
+      z-index: 1;
       display: grid;
       grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
       gap: 40px;
@@ -756,6 +779,8 @@
     }
 
     .footer-bottom {
+      position: relative;
+      z-index: 1;
       width: min(calc(100% - 64px), var(--container));
       margin: 36px auto 0;
       padding-top: 20px;
